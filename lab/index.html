@@ -31,7 +31,7 @@ a{color:var(--blue)}
 /* ゲームのカード */
 .games{display:grid;gap:18px;margin-top:20px}
 .game{position:relative;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;flex-direction:column}
-.game .pic{display:flex;align-items:center;justify-content:center;aspect-ratio:560/220;font-size:64px;line-height:1}
+.game .pic{display:block;width:100%;height:auto;aspect-ratio:560/220;object-fit:cover;background:#3a2410}
 .game .txt{flex:1;display:flex;flex-direction:column;padding:14px 16px 16px}
 .game h2{margin:0;font-size:22px;line-height:1.3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
@@ -56,7 +56,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#3b2a5c,#1d1530)" aria-hidden="true">🏃💰</div>
+<img class="pic" src="/img/lab/grab-and-run.webp" width="560" height="220" alt="閉店後のお店から袋をかかえて逃げる泥棒2人と、懐中電灯で追う店長のイラスト">
 <div class="txt"><h2 class="round">GRAB &amp; RUN!</h2>
 <div class="tags"><span>2〜8人</span><span>店長 vs 泥棒</span><span>練習あり</span></div>
 <p>閉店後のお店から、品物を盗んで逃げろ! 店長1人と泥棒みんなの追いかけっこ。</p>
@@ -65,7 +65,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#1f5a3a,#0f2c1d)" aria-hidden="true">🃏👑</div>
+<img class="pic" src="/img/lab/fugo-daifugo.webp" width="560" height="220" alt="王冠のお金持ちと、つぎはぎの服の貧乏な人がトランプで大富豪をしているイラスト">
 <div class="txt"><h2 class="round">富豪大富豪</h2>
 <div class="tags"><span>2〜8人</span><span>トランプ</span><span>コンピューターあり</span></div>
 <p>コインをかけて戦う、大富豪のオンライン対戦。足りない人数はコンピューターが入ります。</p>
@@ -74,7 +74,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#0f4c5c,#5c1a4a)" aria-hidden="true">⛏️💥</div>
+<img class="pic" src="/img/lab/core-breaker.webp" width="560" height="220" alt="地下で青チームと赤チームが、相手の光るコアに向かって掘り進むイラスト">
 <div class="txt"><h2 class="round">CORE BREAKER</h2>
 <div class="tags"><span>4対4</span><span>掘る・こわす</span><span>AIあり</span></div>
 <p>地面を掘って、こわして、置いて。相手チームのコアをこわしたら勝ち。</p>
@@ -83,7 +83,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#6a3a12,#2c1a0c)" aria-hidden="true">🚩⚔️</div>
+<img class="pic" src="/img/lab/banner-raid.webp" width="560" height="220" alt="青い旗の城と赤い旗の城のあいだで、兵士たちがぶつかり合うイラスト">
 <div class="txt"><h2 class="round">BANNER RAID</h2>
 <div class="tags"><span>1対1</span><span>タワーディフェンス</span><span>CPU戦あり</span></div>
 <p>キャラを出撃させて、相手の城を落とそう。12体から4体を選んで戦います。</p>
@@ -92,7 +92,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#7a1020,#1a0c18)" aria-hidden="true">🏮🚗</div>
+<img class="pic" src="/img/lab/survive-chinatown.webp" width="560" height="220" alt="夜のチャイナタウンで、ドリフトする車から逃げる主人公のイラスト">
 <div class="txt"><h2 class="round">SURVIVE CHINATOWN</h2>
 <div class="tags"><span>ひとり用</span><span>オンライン2〜4人</span><span>スマホ横向き</span></div>
 <p>夜のチャイナタウンで生きのびろ! 車を奪って、ミッションをこなして、いなくなった妹をさがす3Dアクション。</p>
@@ -102,7 +102,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#5c1a3a,#1a0c10)" aria-hidden="true">🚌🚦</div>
+<img class="pic" src="/img/lab/bj-rush.webp" width="560" height="220" alt="色ごとのバスの前に、同じ色の服の動物たちが並んでいるイラスト">
 <div class="txt"><h2 class="round">BJ RUSH</h2>
 <div class="tags"><span>1〜8人</span><span>バス渋滞パズル</span><span>ひとり練習あり</span></div>
 <p>バスをタップして出して、同じ色のお客さんを乗せよう! いちばん早く解いた人が勝ち。</p>
@@ -111,7 +111,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#4a1f6a,#140c22)" aria-hidden="true">🍺🔢</div>
+<img class="pic" src="/img/lab/coaster-clash.webp" width="560" height="220" alt="バーのカウンターで、数字のコースターを胸に隠して見合う2人のイラスト">
 <div class="txt"><h2 class="round">COASTER CLASH</h2>
 <div class="tags"><span>2〜8人</span><span>読み合いカード</span><span>練習モードあり</span></div>
 <p>数字のコースターを同時に出して、点数カードを取り合おう! 数字がかぶるとハズレ、そのときは 0 の人が取る。</p>
@@ -120,7 +120,7 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 
 <section class="game">
 <span class="badge round">テスト中</span>
-<div class="pic" style="background:linear-gradient(135deg,#8a5a2b,#3a2410)" aria-hidden="true">🎩🔍</div>
+<img class="pic" src="/img/lab/last-order.webp" width="560" height="220" alt="夜の商店街で、屋根の上の怪盗を虫めがねの刑事たちがさがすイラスト">
 <div class="txt"><h2 class="round">LAST ORDER</h2>
 <div class="tags"><span>2〜8人</span><span>怪盗 vs 刑事</span><span>ひとり練習あり</span></div>
 <p>横浜・大倉山の街を逃げる怪盗を、刑事チームが推理して追いつめろ! ラストオーダー(10ターン)まで逃げ切れば怪盗の勝ち。</p>
