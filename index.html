@@ -64,6 +64,20 @@ a{color:var(--blue)}
 .play{background:linear-gradient(#d24d31,#b03a22);color:#fff;box-shadow:0 2px 0 #7a2412}
 .play:active,.how:active{transform:scale(.98)}
 .how{background:transparent;color:var(--blue);padding:3px 4px;font-size:13px}
+.game .tags span+span{display:none}
+/* くわしく(大きく出る画面) */
+.sheet{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:none;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.6);overflow:auto}
+.sheet::backdrop{background:rgba(10,5,2,.7)}
+.sheet .pic{display:block;width:100%;height:auto;aspect-ratio:560/300}
+.sheet .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:none;border-radius:50%;background:rgba(20,10,5,.7);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
+.sheet .in{padding:12px 16px 16px}
+.sheet h2{margin:0;font-size:22px;line-height:1.3}
+.sheet .tags span+span{display:inline}
+.sheet p{margin:6px 0;font-size:15px}
+.sheet .rec{color:var(--sub);font-size:14px}
+.sheet .btns{flex-direction:row;gap:8px;margin-top:12px}
+.sheet .play{flex:1;padding:11px 8px;font-size:16px;border-radius:12px}
+.sheet .rule{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700}
 /* 何人で遊ぶ？ */
 .pick{margin:22px 0 0;text-align:center}
 .pick p{margin:0 0 8px;font-size:17px;color:#eaffff;text-shadow:0 0 8px var(--neon2)}
@@ -114,47 +128,47 @@ footer .lab a{color:var(--light);opacity:.75}
 <section class="game" data-players="2 4">
 <img class="pic" src="/img/top/labyrinth.webp" width="560" height="300" alt="Labyrinth .VS の絵。コンクリートの迷路で見えない壁にぶつかった子を、相手が壁の上からニヤッとのぞいている">
 <div class="txt"><h2 class="round">Labyrinth .VS</h2>
-<div class="tags"><span>1〜8人</span></div>
-<div class="btns"><a class="play" href="/labyrinth/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-labyrinth.html">遊び方</a></div></div>
+<div class="tags"><span>1〜8人</span><span>頭脳戦</span><span>コンピューター戦あり</span></div>
+<div class="btns"><a class="play" href="/labyrinth/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-labyrinth.html">くわしく</a></div></div>
 </section>
 
 <section class="game" data-players="4 6">
 <img class="pic" src="/img/top/party-arcade.webp" width="560" height="300" alt="Party-Arcade の絵。バーでハンバーグを焼く人、定規をキャッチする人、ハンバーガーを積む人、旗を上げる人">
 <div class="txt"><h2 class="round">Party-Arcade</h2>
-<div class="tags"><span>最大8人</span></div>
-<div class="btns"><a class="play" href="/party-arcade/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-party-arcade.html">遊び方</a></div></div>
+<div class="tags"><span>最大8人</span><span>ミニゲーム15種類</span><span>👑 タイトルホルダー</span></div>
+<div class="btns"><a class="play" href="/party-arcade/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-party-arcade.html">くわしく</a></div></div>
 </section>
 
 <section class="game" data-players="6">
 <img class="pic" src="/img/top/oekaki.webp" width="560" height="300" alt="お絵描き伝言ゲームの絵。スケッチブックの絵が、ろうそく、ケーキ、プリンと変わっていく">
 <div class="txt"><h2 class="round">お絵描き伝言ゲーム</h2>
-<div class="tags"><span>2〜8人</span></div>
-<div class="btns"><a class="play" href="/oekaki/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-oekaki.html">遊び方</a></div></div>
+<div class="tags"><span>2〜8人</span><span>お絵描き</span></div>
+<div class="btns"><a class="play" href="/oekaki/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-oekaki.html">くわしく</a></div></div>
 </section>
 
 <section class="game" data-players="2">
 <img class="pic" src="/img/top/hitblow.webp" width="560" height="300" alt="Hit &amp; Blow の絵。数字のタイルをかくした2人が向かい合い、472とコールしている">
 <div class="txt"><h2 class="round">Hit &amp; Blow</h2>
-<div class="tags"><span>1〜8人</span></div>
-<div class="btns"><a class="play" href="/hitblow/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-hitblow.html">遊び方</a></div></div>
+<div class="tags"><span>1〜8人</span><span>推理</span><span>ひとり練習あり</span></div>
+<div class="btns"><a class="play" href="/hitblow/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-hitblow.html">くわしく</a></div></div>
 </section>
 
 <section class="game" data-players="4">
 <img class="pic" src="/img/top/cut-and-claim.webp" width="560" height="300" alt="CUT &amp; CLAIM の絵。三角の乗り物に乗った4人が光る線を引いて、色ごとの陣地を取り合っている">
 <div class="txt"><h2 class="round">CUT &amp; CLAIM</h2>
-<div class="tags"><span>2〜8人</span></div>
-<div class="btns"><a class="play" href="/cut-and-claim/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-cut-and-claim.html">遊び方</a></div></div>
+<div class="tags"><span>2〜8人</span><span>陣取り</span><span>コンピューター戦あり</span></div>
+<div class="btns"><a class="play" href="/cut-and-claim/?lang=ja">▶ 遊ぶ</a><a class="how" href="/howto-cut-and-claim.html">くわしく</a></div></div>
 </section>
 
 </main>
 
 <h2 class="sec round">ゲームの紹介</h2>
 <div class="intro">
-<div class="ib"><h3>Labyrinth .VS</h3><p>見えない壁をしかけた迷路で対戦。ぶつかった壁を覚えて、先にゴールしよう。</p><p>相手に見えない壁をしかけた6×6の迷路で対戦します。ぶつかった壁を覚えて、相手の迷路の作り方を読む頭脳戦です。2人の1対1から、4人のダブルス、最大8人のマルチまで。コンピューター戦もあるので、ひとりでルールを覚えられます。</p><p class="rec"><b>こんなときにおすすめ:</b> 2人でじっくり頭を使って勝負したいとき。観戦している人がコインを賭けて勝敗を予想することもできるので、大人数の集まりでも盛り上がります。</p></div>
-<div class="ib"><h3>Party-Arcade</h3><p>円を同じ大きさに切る、バーガーを積む、カレーを作る…。毎回ちがうミニゲームでポイントを競おう。</p><p>「定規キャッチ」「旗揚げゲーム」「だるまさんがころんだ」など、15種類のミニゲームでポイントを競うパーティーゲームです。反射神経、感覚、記憶力と、ゲームごとに得意な人がちがうので、最後まで誰が勝つかわかりません。</p><p class="rec"><b>こんなときにおすすめ:</b> 集まった人数が多いとき。1つのミニゲームは短いので、すきま時間にも遊べます。ゲームごとにいちばん良い記録を出すと、「タイトルホルダー」として名前が残ります。</p><p><a class="more" href="/howto-party-arcade.html#list">ミニゲーム15種類を見る →</a></p></div>
-<div class="ib"><h3>お絵描き伝言ゲーム</h3><p>お題を絵だけでリレー。ねこが、いつのまにかぶたに…? 最後にみんなで答え合わせ。</p><p>お題を絵だけで次の人へリレーするゲームです。前の人の絵は10秒しか見られないので、だんだんお題が変わっていきます。最後に全員の絵を再生して、どこで変わったかを見るのがいちばん盛り上がるところです。</p><p class="rec"><b>こんなときにおすすめ:</b> 絵の上手・下手に関係なく、みんなで笑いたいとき。お題はジャンルから選べます。下手な絵ほど、最後の答え合わせが盛り上がります。</p></div>
-<div class="ib"><h3>Hit &amp; Blow</h3><p>相手のひみつの数字を、ヒットとブローのヒントで当てる数字当てバトル。</p><p>相手が決めたひみつの数字を、「ヒット」と「ブロー」のヒントをたよりに当てる数字当て対戦です。1つの部屋に8人まで入れて、4つのフロアで2人ずつ同時に対戦できます。ほかのフロアの観戦や、ひとりでの練習もできます。</p><p class="rec"><b>こんなときにおすすめ:</b> 2人で静かに頭脳戦をしたいときや、ひとりで練習したいとき。数字は3けたと4けたから選べます。</p></div>
-<div class="ib"><h3>CUT &amp; CLAIM</h3><p>線で切って、陣地を取る。8人まで同時に遊べる、ネオンの陣取りゲーム。</p><p>四角いフィールドの中へ線を引いて進み、外の枠や自分の陣地にもどると、囲んだ場所が自分の陣地になります。人の陣地を取り返すこともできます。中を飛び回る「ダイヤン」や、線の上を走る「アスタン」に線をさわられるとやられます。陣地が目標をこえるか、3分たったときにいちばん広い人の勝ちです。</p><p class="rec"><b>こんなときにおすすめ:</b> 大人数でワイワイ陣地を取り合いたいとき。人が足りなければコンピューターを入れられるので、ひとりでも練習できます。</p></div>
+<div class="ib" id="intro-0"><h3>Labyrinth .VS</h3><p>見えない壁をしかけた迷路で対戦。ぶつかった壁を覚えて、先にゴールしよう。</p><p>相手に見えない壁をしかけた6×6の迷路で対戦します。ぶつかった壁を覚えて、相手の迷路の作り方を読む頭脳戦です。2人の1対1から、4人のダブルス、最大8人のマルチまで。コンピューター戦もあるので、ひとりでルールを覚えられます。</p><p class="rec"><b>こんなときにおすすめ:</b> 2人でじっくり頭を使って勝負したいとき。観戦している人がコインを賭けて勝敗を予想することもできるので、大人数の集まりでも盛り上がります。</p></div>
+<div class="ib" id="intro-1"><h3>Party-Arcade</h3><p>円を同じ大きさに切る、バーガーを積む、カレーを作る…。毎回ちがうミニゲームでポイントを競おう。</p><p>「定規キャッチ」「旗揚げゲーム」「だるまさんがころんだ」など、15種類のミニゲームでポイントを競うパーティーゲームです。反射神経、感覚、記憶力と、ゲームごとに得意な人がちがうので、最後まで誰が勝つかわかりません。</p><p class="rec"><b>こんなときにおすすめ:</b> 集まった人数が多いとき。1つのミニゲームは短いので、すきま時間にも遊べます。ゲームごとにいちばん良い記録を出すと、「タイトルホルダー」として名前が残ります。</p><p><a class="more" href="/howto-party-arcade.html#list">ミニゲーム15種類を見る →</a></p></div>
+<div class="ib" id="intro-2"><h3>お絵描き伝言ゲーム</h3><p>お題を絵だけでリレー。ねこが、いつのまにかぶたに…? 最後にみんなで答え合わせ。</p><p>お題を絵だけで次の人へリレーするゲームです。前の人の絵は10秒しか見られないので、だんだんお題が変わっていきます。最後に全員の絵を再生して、どこで変わったかを見るのがいちばん盛り上がるところです。</p><p class="rec"><b>こんなときにおすすめ:</b> 絵の上手・下手に関係なく、みんなで笑いたいとき。お題はジャンルから選べます。下手な絵ほど、最後の答え合わせが盛り上がります。</p></div>
+<div class="ib" id="intro-3"><h3>Hit &amp; Blow</h3><p>相手のひみつの数字を、ヒットとブローのヒントで当てる数字当てバトル。</p><p>相手が決めたひみつの数字を、「ヒット」と「ブロー」のヒントをたよりに当てる数字当て対戦です。1つの部屋に8人まで入れて、4つのフロアで2人ずつ同時に対戦できます。ほかのフロアの観戦や、ひとりでの練習もできます。</p><p class="rec"><b>こんなときにおすすめ:</b> 2人で静かに頭脳戦をしたいときや、ひとりで練習したいとき。数字は3けたと4けたから選べます。</p></div>
+<div class="ib" id="intro-4"><h3>CUT &amp; CLAIM</h3><p>線で切って、陣地を取る。8人まで同時に遊べる、ネオンの陣取りゲーム。</p><p>四角いフィールドの中へ線を引いて進み、外の枠や自分の陣地にもどると、囲んだ場所が自分の陣地になります。人の陣地を取り返すこともできます。中を飛び回る「ダイヤン」や、線の上を走る「アスタン」に線をさわられるとやられます。陣地が目標をこえるか、3分たったときにいちばん広い人の勝ちです。</p><p class="rec"><b>こんなときにおすすめ:</b> 大人数でワイワイ陣地を取り合いたいとき。人が足りなければコンピューターを入れられるので、ひとりでも練習できます。</p></div>
 </div>
 
 <h2 class="sec round">遊びかた(どのゲームも同じ)</h2>
@@ -189,11 +203,30 @@ footer .lab a{color:var(--light);opacity:.75}
 <p>© 2026 muddys-games運営</p>
 </footer>
 </div>
+<dialog class="sheet" aria-labelledby="sheet-h"><button type="button" class="x" aria-label="閉じる">✕</button><img class="pic" src="" width="560" height="300" alt=""><div class="in"><h2 class="round" id="sheet-h"></h2><div class="tags"></div><div class="body"></div><div class="btns"><a class="play" href="#"></a></div><a class="rule" href="#">ルールをくわしく見る →</a></div></dialog>
 <script>
 // 何人で遊ぶ？(押すと、合うゲームだけ出す。JS がなくても全部出る)
 (function(){var pb=document.querySelector('.pick .pb');if(!pb)return;
 pb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=b.getAttribute('data-n');
 pb.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
 document.querySelectorAll('.games .game').forEach(function(g){g.hidden=!(n==='0'||(' '+g.getAttribute('data-players')+' ').indexOf(' '+n+' ')>=0)});});})();
+</script>
+<script>
+// くわしく: その場で大きく出す(戻るボタン・✕・外を押すと閉じる)
+(function(){var d=document.querySelector('.sheet');if(!d||!d.showModal)return;
+var games=[].slice.call(document.querySelectorAll('.games .game')),pushed=false;
+function close(){if(!d.open)return;d.close();}
+d.addEventListener('close',function(){if(pushed){pushed=false;history.back();}});
+d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.x'))close();});
+window.addEventListener('popstate',function(){if(d.open){pushed=false;d.close();}});
+games.forEach(function(g,i){g.querySelector('.how').addEventListener('click',function(e){e.preventDefault();
+var img=g.querySelector('.pic'),pi=d.querySelector('.pic');pi.src=img.src;pi.alt=img.alt;
+d.querySelector('h2').textContent=g.querySelector('h2').textContent;
+d.querySelector('.tags').innerHTML=g.querySelector('.tags').innerHTML;
+var b=document.getElementById('intro-'+i).cloneNode(true);b.removeAttribute('id');var h=b.querySelector('h3');if(h)h.remove();
+d.querySelector('.body').innerHTML=b.innerHTML;
+var p=g.querySelector('.play'),dp=d.querySelector('.play');dp.href=p.href;dp.textContent=p.textContent;
+d.querySelector('.rule').href=this.href;
+d.showModal();d.scrollTop=0;history.pushState({sheet:1},'');pushed=true;});});})();
 </script>
 </body></html>

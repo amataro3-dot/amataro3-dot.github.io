@@ -51,6 +51,20 @@ a{color:var(--blue)}
 .play{background:linear-gradient(#d24d31,#b03a22);color:#fff;box-shadow:0 2px 0 #7a2412}
 .play:active,.how:active{transform:scale(.98)}
 .how{background:transparent;color:var(--blue);padding:3px 4px;font-size:13px}
+.game .tags span+span{display:none}
+/* くわしく(大きく出る画面) */
+.sheet{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:none;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.6);overflow:auto}
+.sheet::backdrop{background:rgba(10,5,2,.7)}
+.sheet .pic{display:block;width:100%;height:auto;aspect-ratio:560/300}
+.sheet .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:none;border-radius:50%;background:rgba(20,10,5,.7);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
+.sheet .in{padding:12px 16px 16px}
+.sheet h2{margin:0;font-size:22px;line-height:1.3}
+.sheet .tags span+span{display:inline}
+.sheet p{margin:6px 0;font-size:15px}
+.sheet .rec{color:var(--sub);font-size:14px}
+.sheet .btns{flex-direction:row;gap:8px;margin-top:12px}
+.sheet .play{flex:1;padding:11px 8px;font-size:16px;border-radius:12px}
+.sheet .rule{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700}
 /* 何人で遊ぶ？ */
 .pick{margin:22px 0 0;text-align:center}
 .pick p{margin:0 0 8px;font-size:17px;color:#eaffff;text-shadow:0 0 8px var(--neon2)}
@@ -99,47 +113,47 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 <section class="game" data-players="2 4">
 <img class="pic" src="/img/top/labyrinth.webp" width="560" height="300" alt="Labyrinth .VS art: a kid bumps into an invisible wall in a concrete maze while the rival grins down from above the wall">
 <div class="txt"><h2 class="round">Labyrinth .VS</h2>
-<div class="tags"><span>1–8 players</span></div>
-<div class="btns"><a class="play" href="/labyrinth/?lang=en">▶ Play</a><a class="how" href="/en/howto-labyrinth.html">How to play</a></div></div>
+<div class="tags"><span>1–8 players</span><span>Brain battle</span><span>vs. computer</span></div>
+<div class="btns"><a class="play" href="/labyrinth/?lang=en">▶ Play</a><a class="how" href="/en/howto-labyrinth.html">Details</a></div></div>
 </section>
 
 <section class="game" data-players="4 6">
 <img class="pic" src="/img/top/party-arcade.webp" width="560" height="300" alt="Party-Arcade art: friends in a bar grilling a hamburger steak, catching a ruler, stacking a burger, and raising flags">
 <div class="txt"><h2 class="round">Party-Arcade</h2>
-<div class="tags"><span>Up to 8 players</span></div>
-<div class="btns"><a class="play" href="/party-arcade/?lang=en">▶ Play</a><a class="how" href="/en/howto-party-arcade.html">How to play</a></div></div>
+<div class="tags"><span>Up to 8 players</span><span>15 mini-games</span><span>👑 Title holders</span></div>
+<div class="btns"><a class="play" href="/party-arcade/?lang=en">▶ Play</a><a class="how" href="/en/howto-party-arcade.html">Details</a></div></div>
 </section>
 
 <section class="game" data-players="6">
 <img class="pic" src="/img/top/oekaki.webp" width="560" height="300" alt="Drawing Telephone art: a sketchbook drawing changes from a candle to a cake to a pudding">
 <div class="txt"><h2 class="round">Drawing Telephone</h2>
-<div class="tags"><span>2–8 players</span></div>
-<div class="btns"><a class="play" href="/oekaki/?lang=en">▶ Play</a><a class="how" href="/en/howto-oekaki.html">How to play</a></div></div>
+<div class="tags"><span>2–8 players</span><span>Drawing</span></div>
+<div class="btns"><a class="play" href="/oekaki/?lang=en">▶ Play</a><a class="how" href="/en/howto-oekaki.html">Details</a></div></div>
 </section>
 
 <section class="game" data-players="2">
 <img class="pic" src="/img/top/hitblow.webp" width="560" height="300" alt="Hit &amp; Blow art: two players hide their number tiles and one calls 472">
 <div class="txt"><h2 class="round">Hit &amp; Blow</h2>
-<div class="tags"><span>1–8 players</span></div>
-<div class="btns"><a class="play" href="/hitblow/?lang=en">▶ Play</a><a class="how" href="/en/howto-hitblow.html">How to play</a></div></div>
+<div class="tags"><span>1–8 players</span><span>Deduction</span><span>Solo practice</span></div>
+<div class="btns"><a class="play" href="/hitblow/?lang=en">▶ Play</a><a class="how" href="/en/howto-hitblow.html">Details</a></div></div>
 </section>
 
 <section class="game" data-players="4">
 <img class="pic" src="/img/top/cut-and-claim.webp" width="560" height="300" alt="CUT &amp; CLAIM art: four players on triangle rides draw glowing lines and claim colored territory">
 <div class="txt"><h2 class="round">CUT &amp; CLAIM</h2>
-<div class="tags"><span>2–8 players</span></div>
-<div class="btns"><a class="play" href="/cut-and-claim/?lang=en">▶ Play</a><a class="how" href="/en/howto-cut-and-claim.html">How to play</a></div></div>
+<div class="tags"><span>2–8 players</span><span>Territory</span><span>vs. computer</span></div>
+<div class="btns"><a class="play" href="/cut-and-claim/?lang=en">▶ Play</a><a class="how" href="/en/howto-cut-and-claim.html">Details</a></div></div>
 </section>
 
 </main>
 
 <h2 class="sec round">About the games</h2>
 <div class="intro">
-<div class="ib"><h3>Labyrinth .VS</h3><p>A maze battle with hidden invisible walls. Remember the walls you bump into and reach the goal first.</p><p>A battle on a 6×6 maze where your opponent has hidden invisible walls. Remember the walls you bump into and read how your opponent builds a maze. Play 1-on-1, 4-player doubles, or up to 8 players. There is also a computer opponent, so you can learn the rules on your own.</p><p class="rec"><b>Great for:</b> A focused brain battle between two players. Spectators can bet coins on who will win, so it’s fun for a big group too.</p></div>
-<div class="ib"><h3>Party-Arcade</h3><p>Cut it evenly, stack a burger, cook a curry… Compete for points in a different mini-game every round.</p><p>A party game where you compete for points across 15 mini-games, like “Catch the Ruler!”, “Flag Up, Flag Down!” and “Red Light, Green Light!”. Some games test reflexes, some your sense of time or length, some your memory, so everyone has a different strong point and you never know who will win until the very end.</p><p class="rec"><b>Great for:</b> Big groups. Each mini-game is short, so you can play in spare moments. Set the best record in a game and your name stays as the “Title holder”.</p><p><a class="more" href="/en/howto-party-arcade.html#list">See all 15 mini-games →</a></p></div>
-<div class="ib"><h3>Drawing Telephone</h3><p>Pass a word along using only drawings. Somehow the cat turns into a pig…? Check the answer together at the end.</p><p>Pass a secret word along to the next player using only drawings. You can only see the previous drawing for 10 seconds, so the word slowly changes. The best part is the end, when everyone’s drawings are replayed and you find out where it all went wrong.</p><p class="rec"><b>Great for:</b> Laughing together, no matter how well you draw. Choose the words from different categories. The worse the drawings, the funnier the answer check at the end.</p></div>
-<div class="ib"><h3>Hit &amp; Blow</h3><p>Guess your opponent’s secret number using “Hit” and “Blow” hints.</p><p>Guess your opponent’s secret number using “Hit” and “Blow” hints. Up to 8 people can join one room, and two players at a time can battle on each of the 4 floors. You can also watch other floors or practice alone.</p><p class="rec"><b>Great for:</b> A quiet battle of wits for two, or practicing alone. Choose 3-digit or 4-digit numbers.</p></div>
-<div class="ib"><h3>CUT &amp; CLAIM</h3><p>Cut lines, claim land. A neon territory game for up to 8 players at once.</p><p>Draw lines into a rectangular field, then get back to the outer frame or your own land, and the area you enclosed becomes yours. You can even take land from other players. Watch out for “Diayan”, which flies around inside, and “Astan”, which runs along the lines: if they touch your line, you are out. The first to pass the target wins, or the player with the most land after 3 minutes.</p><p class="rec"><b>Great for:</b> Big groups fighting over land together. You can add computer players when you are short of people, so you can practice alone too.</p></div>
+<div class="ib" id="intro-0"><h3>Labyrinth .VS</h3><p>A maze battle with hidden invisible walls. Remember the walls you bump into and reach the goal first.</p><p>A battle on a 6×6 maze where your opponent has hidden invisible walls. Remember the walls you bump into and read how your opponent builds a maze. Play 1-on-1, 4-player doubles, or up to 8 players. There is also a computer opponent, so you can learn the rules on your own.</p><p class="rec"><b>Great for:</b> A focused brain battle between two players. Spectators can bet coins on who will win, so it’s fun for a big group too.</p></div>
+<div class="ib" id="intro-1"><h3>Party-Arcade</h3><p>Cut it evenly, stack a burger, cook a curry… Compete for points in a different mini-game every round.</p><p>A party game where you compete for points across 15 mini-games, like “Catch the Ruler!”, “Flag Up, Flag Down!” and “Red Light, Green Light!”. Some games test reflexes, some your sense of time or length, some your memory, so everyone has a different strong point and you never know who will win until the very end.</p><p class="rec"><b>Great for:</b> Big groups. Each mini-game is short, so you can play in spare moments. Set the best record in a game and your name stays as the “Title holder”.</p><p><a class="more" href="/en/howto-party-arcade.html#list">See all 15 mini-games →</a></p></div>
+<div class="ib" id="intro-2"><h3>Drawing Telephone</h3><p>Pass a word along using only drawings. Somehow the cat turns into a pig…? Check the answer together at the end.</p><p>Pass a secret word along to the next player using only drawings. You can only see the previous drawing for 10 seconds, so the word slowly changes. The best part is the end, when everyone’s drawings are replayed and you find out where it all went wrong.</p><p class="rec"><b>Great for:</b> Laughing together, no matter how well you draw. Choose the words from different categories. The worse the drawings, the funnier the answer check at the end.</p></div>
+<div class="ib" id="intro-3"><h3>Hit &amp; Blow</h3><p>Guess your opponent’s secret number using “Hit” and “Blow” hints.</p><p>Guess your opponent’s secret number using “Hit” and “Blow” hints. Up to 8 people can join one room, and two players at a time can battle on each of the 4 floors. You can also watch other floors or practice alone.</p><p class="rec"><b>Great for:</b> A quiet battle of wits for two, or practicing alone. Choose 3-digit or 4-digit numbers.</p></div>
+<div class="ib" id="intro-4"><h3>CUT &amp; CLAIM</h3><p>Cut lines, claim land. A neon territory game for up to 8 players at once.</p><p>Draw lines into a rectangular field, then get back to the outer frame or your own land, and the area you enclosed becomes yours. You can even take land from other players. Watch out for “Diayan”, which flies around inside, and “Astan”, which runs along the lines: if they touch your line, you are out. The first to pass the target wins, or the player with the most land after 3 minutes.</p><p class="rec"><b>Great for:</b> Big groups fighting over land together. You can add computer players when you are short of people, so you can practice alone too.</p></div>
 </div>
 
 <h2 class="sec round">How to play (the same for every game)</h2>
@@ -169,11 +183,30 @@ footer a{margin:0 6px;white-space:nowrap;color:var(--amber)}
 <p>© 2026 muddys-games</p>
 </footer>
 </div>
+<dialog class="sheet" aria-labelledby="sheet-h"><button type="button" class="x" aria-label="Close">✕</button><img class="pic" src="" width="560" height="300" alt=""><div class="in"><h2 class="round" id="sheet-h"></h2><div class="tags"></div><div class="body"></div><div class="btns"><a class="play" href="#"></a></div><a class="rule" href="#">See the full rules →</a></div></dialog>
 <script>
 // 何人で遊ぶ？(押すと、合うゲームだけ出す。JS がなくても全部出る)
 (function(){var pb=document.querySelector('.pick .pb');if(!pb)return;
 pb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var n=b.getAttribute('data-n');
 pb.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
 document.querySelectorAll('.games .game').forEach(function(g){g.hidden=!(n==='0'||(' '+g.getAttribute('data-players')+' ').indexOf(' '+n+' ')>=0)});});})();
+</script>
+<script>
+// くわしく: その場で大きく出す(戻るボタン・✕・外を押すと閉じる)
+(function(){var d=document.querySelector('.sheet');if(!d||!d.showModal)return;
+var games=[].slice.call(document.querySelectorAll('.games .game')),pushed=false;
+function close(){if(!d.open)return;d.close();}
+d.addEventListener('close',function(){if(pushed){pushed=false;history.back();}});
+d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.x'))close();});
+window.addEventListener('popstate',function(){if(d.open){pushed=false;d.close();}});
+games.forEach(function(g,i){g.querySelector('.how').addEventListener('click',function(e){e.preventDefault();
+var img=g.querySelector('.pic'),pi=d.querySelector('.pic');pi.src=img.src;pi.alt=img.alt;
+d.querySelector('h2').textContent=g.querySelector('h2').textContent;
+d.querySelector('.tags').innerHTML=g.querySelector('.tags').innerHTML;
+var b=document.getElementById('intro-'+i).cloneNode(true);b.removeAttribute('id');var h=b.querySelector('h3');if(h)h.remove();
+d.querySelector('.body').innerHTML=b.innerHTML;
+var p=g.querySelector('.play'),dp=d.querySelector('.play');dp.href=p.href;dp.textContent=p.textContent;
+d.querySelector('.rule').href=this.href;
+d.showModal();d.scrollTop=0;history.pushState({sheet:1},'');pushed=true;});});})();
 </script>
 </body></html>
