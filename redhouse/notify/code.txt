@@ -30,12 +30,11 @@ function cfg() {
   return Object.assign({}, DEF, p ? JSON.parse(p) : {});
 }
 function saveCfg(c) {
-  const to = String(c.to || '').split(/[,\s、]+/).map(s => s.trim()).filter(s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s));
   const v = {
     remind: !!c.remind, remindHours: Math.min(24, Math.max(1, Number(c.remindHours) || 1)),
     contact: !!c.contact,
     daily: !!c.daily, dailyHour: Math.min(22, Math.max(5, Number(c.dailyHour) || 8)),
-    to: (to.length ? to : [STUDIO]).join(','),
+    to: cfg().to, // 送り先は設定画面からは変えられない(URLを知った人に書き換えられないように)
   };
   PropertiesService.getScriptProperties().setProperty('cfg', JSON.stringify(v));
   return Object.assign({}, v, status());
@@ -204,7 +203,7 @@ button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:12px;
 <div class="it"><div class="row"><b>今日の予約まとめ</b><input type="checkbox" id="daily"></div>
 <small>毎朝、その日の予約一覧を送ります</small>
 <select id="dailyHour"></select></div>
-<div class="it"><b>通知の送り先</b><small>複数のときは「,」で区切ります</small><input type="text" id="to" autocomplete="off"></div>
+<div class="it"><b>通知の送り先</b><div id="to" style="overflow-wrap:anywhere;margin-top:4px"></div><small>送り先を変えたいときは、スクリプトの DEF の to を書き換えてください</small></div>
 <button type="button" id="save">保存する</button>
 <button type="button" id="test">テスト通知を送る</button>
 <div id="msg" role="status"></div><div id="st"></div>
@@ -213,13 +212,13 @@ button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:12px;
 {
 const $=id=>document.getElementById(id);
 for(let h=5;h<=12;h++){const o=document.createElement('option');o.value=h;o.textContent='朝'+h+'時ごろ';$('dailyHour').appendChild(o)}
-function show(c){['remind','contact','daily'].forEach(k=>$(k).checked=!!c[k]);$('remindHours').value=String(c.remindHours);$('dailyHour').value=String(c.dailyHour);$('to').value=c.to;
+function show(c){['remind','contact','daily'].forEach(k=>$(k).checked=!!c[k]);$('remindHours').value=String(c.remindHours);$('dailyHour').value=String(c.dailyHour);$('to').textContent=c.to;
   $('st').textContent=(c.running?'動いています（30分ごとにチェック）':'止まっています。スクリプトで setup を実行してください')+(c.last?'　最終チェック '+c.last:'')}
 function err(e){$('msg').style.color='#c62828';$('msg').textContent='エラー：'+(e&&e.message||e)}
 google.script.run.withSuccessHandler(show).withFailureHandler(err).getSettings();
 $('save').onclick=()=>{$('msg').style.color='#2f6b45';$('msg').textContent='保存中…';
   google.script.run.withSuccessHandler(c=>{show(c);$('msg').textContent='保存しました'}).withFailureHandler(err)
-  .saveCfg({remind:$('remind').checked,remindHours:$('remindHours').value,contact:$('contact').checked,daily:$('daily').checked,dailyHour:$('dailyHour').value,to:$('to').value})};
+  .saveCfg({remind:$('remind').checked,remindHours:$('remindHours').value,contact:$('contact').checked,daily:$('daily').checked,dailyHour:$('dailyHour').value})};
 $('test').onclick=()=>{$('msg').style.color='#2f6b45';$('msg').textContent='送信中…';google.script.run.withSuccessHandler(t=>$('msg').textContent=t).withFailureHandler(err).testMail()};
 }
 </script></body></html>`;
