@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レッドハウス予約</title>
+<!-- 大倉山スタジオ レッドハウスの予約管理(身内用)。検索には出さない。sitemap.xml にも入れない -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c62828">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161212);--ink:light-dark(#1d1716,#f4eeec);--mute:light-dark(#6d625f,#b3a7a3);--red:#c62828;--red2:light-dark(#fde9e7,#3a1a19);--line:light-dark(#ece4e2,#2e2625);--card:light-dark(#fff,#1f1918);--ok:light-dark(#2f6b45,#8fd1a6);--okbg:light-dark(#e8f3ec,#1d2e23);--warn:light-dark(#8a4b00,#ffc477);--warnbg:light-dark(#fff3dd,#3a2a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #f28b82;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:20px 16px 18px}
+.hw{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.1;font-weight:900}
+.hb{display:flex;gap:6px}#logout{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:0 10px;font-size:14px}
+#reload{background:rgba(255,255,255,.18);color:#fff}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stat{background:rgba(0,0,0,.18);border-radius:14px;padding:10px 14px;flex:1 1 120px}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:900}
+.stat span{font-size:13px;opacity:.9}
+#upd{font-size:13px;opacity:.85;margin-top:10px}
+</style>
+<header><div class="hw">
+<div class="top"><h1>レッドハウス 予約</h1><div class="hb"><button id="reload" type="button">更新</button><button id="logout" type="button">ログアウト</button></div></div>
+<div class="stats">
+<div class="stat"><b id="sUn">–</b><span>未返信</span></div>
+<div class="stat"><b id="sUp">–</b><span>今日以降の予約</span></div>
+<div class="stat"><b id="sMsg">–</b><span>お客さんから連絡</span></div>
+</div>
+<div id="upd">Gmailから読み込み中…</div>
+</div></header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+.tabs{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.tabs button{background:var(--red2);color:var(--ink);flex:1}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#note{margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);display:none}
+#note button{margin-top:8px;background:var(--warn);color:var(--bg)}
+.day{margin:22px 0 8px;font-weight:900;font-size:19px;display:flex;gap:10px;align-items:baseline}
+.day small{color:var(--mute);font-weight:500;font-size:14px}
+.bk{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.bk.un{border-left-color:var(--red)}
+.bk.ok{border-left-color:var(--ok)}
+.r1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.tm{font-size:22px;font-weight:900;line-height:1.2}
+.nm{font-size:17px;font-weight:700;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--red2)}
+.st{font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.st.un{background:var(--red);color:#fff}.st.ok{background:var(--okbg);color:var(--ok)}.st.ow{background:var(--line);color:var(--mute)}
+.memo{margin-top:8px;font-size:15px;color:var(--mute)}
+.msg{margin-top:10px;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:15px}
+.msg a{color:inherit;font-weight:700}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts button{background:var(--red);color:#fff;font-weight:700}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--red2);color:var(--ink);text-decoration:none}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+</style>
+<style>
+#login{max-width:560px;margin:0 auto;padding:28px 16px 60px;display:none}
+#login h2{font-size:22px;margin:0 0 8px}
+#login p{color:var(--mute);margin:0 0 16px}
+#loginBtn{background:var(--red);color:#fff;font-weight:700;width:100%;font-size:17px}
+#cidBox{margin-bottom:16px}
+#cidBox label{display:block;font-weight:700;margin-bottom:6px}
+#cid{width:100%;font:16px inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+#lmsg{color:var(--red);margin-top:12px;min-height:1.5em}
+</style>
+<section id="login">
+<h2>Googleでログイン</h2>
+<p>スタジオのGmail（studio.red.house2013@gmail.com）でログインすると、予約メールを読み込みます。</p>
+<div id="cidBox"><label for="cid">OAuth クライアントID</label><input id="cid" autocomplete="off" placeholder="xxxxxxxx.apps.googleusercontent.com"></div>
+<button type="button" id="loginBtn">Googleでログイン</button>
+<div id="lmsg" role="status"></div>
+</section>
+<main id="main" style="display:none">
+<div class="tabs" role="group" aria-label="表示">
+<button type="button" data-t="un" aria-pressed="true">未返信</button>
+<button type="button" data-t="up" aria-pressed="false">今後すべて</button>
+<button type="button" data-t="past" aria-pressed="false">過去2週間</button>
+</div>
+<div id="note"></div>
+<div id="list"><p class="empty">読み込み中…</p></div>
+</main>
+
+<style>
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#sheet.on{display:flex}
+.pan{background:var(--bg);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.pan h2{margin:0 0 4px;font-size:20px}
+.to{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.opts label{display:flex;align-items:center;gap:6px;background:var(--red2);border-radius:10px;padding:8px 12px;min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--red)}
+textarea{width:100%;min-height:210px;font:16px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sa{display:flex;gap:8px;margin-top:12px}
+.sa button{flex:1;font-weight:700}
+#cancel{background:var(--line);color:var(--ink)}
+#send{background:var(--red);color:#fff}
+#send.conf{background:var(--ink);color:var(--bg)}
+#serr{color:var(--red);margin-top:8px;font-size:15px}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="pan">
+<h2 id="shT">予約確認メール</h2>
+<div class="to" id="shTo"></div>
+<div class="opts">
+<label><input type="checkbox" id="oNew">新規利用</label>
+<label><input type="checkbox" id="oKey">キーボードレンタル ¥200</label>
+</div>
+<textarea id="body" aria-label="本文"></textarea>
+<div id="serr"></div>
+<div class="sa"><button type="button" id="cancel">やめる</button><button type="button" id="send">送信</button></div>
+</div></div>
+
+<script>
+{
+/* ===== 設定 =====
+   Google Cloud で作った「OAuth クライアント ID」をここに貼る。
+   空のままだと、ページの最初の画面で入力欄が出る(その端末にだけ保存)。 */
+const CLIENT_ID='';
+const STUDIO='studio.red.house2013@gmail.com', SUBJ='大倉山スタジオ レッドハウス';
+const SCOPE='https://www.googleapis.com/auth/gmail.modify';
+const API='https://gmail.googleapis.com/gmail/v1/users/me/';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=s=>new DOMParser().parseFromString('<p>'+esc(s).replace(/&amp;(#?\w+;)/g,'&$1')+'</p>','text/html').body.textContent||'';
+const norm=a=>{a=String(a||'').trim().toLowerCase();const[l,d]=a.split('@');return d==='gmail.com'?l.replace(/\./g,'')+'@'+d:a};
+const addrs=s=>(String(s||'').match(/[^\s<>,"]+@[^\s<>,"]+/g)||[]);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const gmailLink=t=>'https://mail.google.com/mail/?authuser='+encodeURIComponent(STUDIO)+'#all/'+encodeURIComponent(t);
+const WD='日月火水木金土';
+
+let token=ls.get('rh-token',null),tokenClient=null,books=[],sent=[],inbox=[],tab=ls.get('rh-tab','un'),cur=null,sending=false,loading=false;
+let cache=ls.get('rh-cache',{}); // メールは中身が変わらないので id ごとに覚えておく
+const clientId=()=>CLIENT_ID||ls.get('rh-client','');
+
+/* ---------- ログイン ---------- */
+function validToken(){return token&&token.exp>Date.now()+60000}
+function showLogin(msg){
+  $('login').style.display='block';$('main').style.display='none';
+  $('lmsg').textContent=msg||'';
+  $('cidBox').style.display=clientId()?'none':'block';
+  $('upd').textContent='ログインしてください';
+}
+function initClient(){
+  if(tokenClient||!clientId()||!window.google||!google.accounts||!google.accounts.oauth2)return!!tokenClient;
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:clientId(),scope:SCOPE,callback:r=>{
+    if(r.error){showLogin('ログインできませんでした（'+r.error+'）');return}
+    token={t:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000};ls.set('rh-token',token);
+    $('login').style.display='none';$('main').style.display='block';load();
+  },error_callback:e=>showLogin(e&&e.type==='popup_closed'?'ログインがキャンセルされました':'ログイン画面を開けませんでした。ポップアップを許可してください。')});
+  return true;
+}
+function login(){
+  const v=$('cid').value.trim();if(!clientId()&&v)ls.set('rh-client',v);
+  if(!clientId()){showLogin('クライアントIDを入れてください');return}
+  if(!initClient()){showLogin('Googleのログイン部品を読み込み中です。数秒後にもう一度押してください。');return}
+  tokenClient.requestAccessToken({prompt:ls.get('rh-consented',false)?'':'consent',login_hint:STUDIO});
+  ls.set('rh-consented',true);
+}
+
+/* ---------- Gmail API ---------- */
+class AuthErr extends Error{}
+async function api(path,opt={}){
+  if(!validToken())throw new AuthErr('expired');
+  const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token.t,...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===401){token=null;ls.del('rh-token');throw new AuthErr('401')}
+  if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw new Error(r.status+' '+m)}
+  return r.json();
+}
+async function ids(q,max){
+  let out=[],tok='';
+  while(out.length<max){
+    const p=await api('messages?maxResults=100&q='+encodeURIComponent(q)+(tok?'&pageToken='+tok:''));
+    out.push(...(p.messages||[]));tok=p.nextPageToken;if(!tok)break;
+  }
+  return out.slice(0,max);
+}
+async function pool(items,fn,n=8){const res=new Array(items.length);let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;res[k]=await fn(items[k])}}));return res}
+const hdr=(m,name)=>((m.payload&&m.payload.headers)||[]).find(h=>h.name.toLowerCase()===name.toLowerCase())?.value||'';
+function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
+function bodyText(p){
+  if(!p)return'';
+  if(p.mimeType==='text/plain'&&p.body&&p.body.data)return b64(p.body.data);
+  for(const c of p.parts||[]){const t=bodyText(c);if(t)return t}
+  if(p.mimeType==='text/html'&&p.body&&p.body.data)return new DOMParser().parseFromString(b64(p.body.data),'text/html').body.innerText||'';
+  return'';
+}
+async function getMeta(id,full){
+  const k=(full?'f':'m')+id;if(cache[k])return cache[k];
+  const m=await api('messages/'+id+(full?'?format=full':'?format=metadata&metadataHeaders=From&metadataHeaders=To'));
+  const o={id:m.id,thread:m.threadId,date:+m.internalDate,from:addrs(hdr(m,'From'))[0]||'',to:addrs(hdr(m,'To')),snippet:dec(m.snippet||''),labels:m.labelIds||[]};
+  if(full)o.text=bodyText(m.payload)||o.snippet;
+  cache[k]=o;return o;
+}
+
+/* ---------- 予約メールの読み取り ---------- */
+function kind(t){if(/2名/.test(t))return['2名','2名様利用'];if(/個人/.test(t))return['個人','個人利用'];if(/通常|グループ|バンド/.test(t))return['グループ','グループ利用'];return[t||'—',t||''];}
+function surname(n){n=n.trim();if(/\s/.test(n))return n.split(/\s+/)[0];if(/^[一-鿿]{3,}$/.test(n))return n.slice(0,2);return n;}
+function parse(m){
+  const s=m.text.replace(/\s+/g,' ');
+  const g=re=>{const x=s.match(re);return x?x[1].trim():''};
+  const dm=s.match(/(\d{1,2})月(\d{1,2})日/);if(!dm)return null;
+  const mo=+dm[1],d=+dm[2],rc=new Date(m.date);
+  let y=rc.getFullYear();if(mo<rc.getMonth()+1-2)y++;
+  const type=g(/会員番号[：:]\s*(?:\d+|新規)?\s*(.*)$/);const[chip,label]=kind(type);
+  const email=g(/メールアドレス[：:]\s*([^\s<>]+@[^\s<>]+)/);
+  return{id:m.id,thread:m.thread,recv:rc,unread:m.labels.includes('UNREAD'),name:g(/名前[：:](.*?)連絡先[：:]/),tel:g(/連絡先[：:]\s*([\d-]+)/),email,
+    memo:g(/特記事項[：:](.*?)\d{1,2}月\d{1,2}日/),y,mo,d,key:y*10000+mo*100+d,start:g(/開始時間[：:]\s*(\d{1,2}:\d{2})/),end:g(/終了時間[：:]\s*(\d{1,2}:\d{2})/),
+    member:g(/会員番号[：:]\s*(\d+)/),isNew:/会員番号[：:]\s*新規/.test(s),type,chip,label,owner:norm(email)===STUDIO};
+}
+function replied(b){
+  if(b.owner)return'owner';
+  const e=norm(b.email),pat=b.mo+'/'+b.d;
+  return sent.some(m=>m.to.some(a=>norm(a)===e)&&/\s/.test((m.snippet.split(pat)[1]||'x')[0]))?'ok':'un';
+}
+function contacts(b){const e=norm(b.email);return inbox.filter(m=>norm(m.from)===e&&m.date>=+b.recv).sort((a,c)=>c.date-a.date)}
+const dkey=t=>t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();
+function todayKey(){return dkey(new Date())}
+function pastKey(){const t=new Date();t.setDate(t.getDate()-14);return dkey(t)}
+
+/* ---------- 画面 ---------- */
+function render(){
+  const tk=todayKey(),pk=pastKey();
+  for(const b of books){b.st=replied(b);b.msgs=contacts(b)}
+  const up=books.filter(b=>b.key>=tk);
+  $('sUn').textContent=up.filter(b=>b.st==='un').length;
+  $('sUp').textContent=up.length;
+  $('sMsg').textContent=up.filter(b=>b.msgs.length).length;
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tab));
+  const L=tab==='un'?up.filter(b=>b.st==='un'):tab==='up'?up:books.filter(b=>b.key<tk&&b.key>=pk);
+  L.sort((a,c)=>tab==='past'?(c.key-a.key||c.start.localeCompare(a.start)):(a.key-c.key||a.start.localeCompare(c.start)));
+  if(!L.length){$('list').innerHTML='<p class="empty">'+(tab==='un'?'未返信の予約はありません':'予約はありません')+'</p>';return}
+  let h='',last=0;
+  for(const b of L){
+    if(b.key!==last){last=b.key;const dt=new Date(b.y,b.mo-1,b.d);h+=`<div class="day">${b.mo}/${b.d}（${WD[dt.getDay()]}）${b.key===tk?'<small>今日</small>':''}</div>`}
+    const stc=b.st==='ok'?'<span class="st ok">返信済み</span>':b.st==='owner'?'<span class="st ow">オーナー予約</span>':'<span class="st un">未返信</span>';
+    const ms=b.msgs[0];
+    h+=`<div class="bk ${b.st}"><div class="r1"><div><div class="tm">${esc(b.start)}〜${esc(b.end)}</div><div class="nm">${esc(b.name)} 様</div></div>${stc}</div>
+<div class="chips"><span class="chip">${esc(b.chip)}</span>${b.isNew?'<span class="chip">新規</span>':b.member?`<span class="chip">会員 ${esc(b.member)}</span>`:''}${b.tel?`<span class="chip">${esc(b.tel)}</span>`:''}</div>
+${b.memo?`<div class="memo">特記事項：${esc(b.memo)}</div>`:''}
+${ms?`<div class="msg">お客さんから連絡あり：${esc(ms.snippet.slice(0,80))} <a href="${esc(gmailLink(ms.thread))}" target="_blank" rel="noopener">開く</a></div>`:''}
+<div class="acts">${b.st==='un'?`<button type="button" data-r="${esc(b.id)}">${b.key<tk?'確認メールを作る':'予約承りましたを送る'}</button>`:''}<a href="${esc(gmailLink(b.thread))}" target="_blank" rel="noopener">Gmailで見る</a></div></div>`;
+  }
+  $('list').innerHTML=h;
+}
+function note(msg,retry){const n=$('note');if(!msg){n.style.display='none';return}n.style.display='block';n.innerHTML=esc(msg)+(retry?'<br><button type="button" id="retry">もう一度読み込む</button>':'')}
+
+async function load(){
+  if(loading)return;if(!validToken()){showLogin();return}
+  loading=true;$('upd').textContent='Gmailから読み込み中…';
+  try{
+    const [n,s,i]=await Promise.all([
+      ids('subject:予約受け付けのお知らせ newer_than:45d',150),
+      ids('in:sent subject:レッドハウス newer_than:60d',200),
+      ids('in:inbox newer_than:30d -from:'+STUDIO+' -subject:予約受け付けのお知らせ',100)
+    ]);
+    const [nm,sm,im]=await Promise.all([pool(n,x=>getMeta(x.id,true)),pool(s,x=>getMeta(x.id,false)),pool(i,x=>getMeta(x.id,false))]);
+    books=nm.filter(m=>norm(m.from)===STUDIO).map(parse).filter(Boolean);
+    sent=sm.filter(m=>norm(m.from)===STUDIO);inbox=im;
+    // キャッシュは今回使った分だけ残す
+    const keep={};for(const m of nm)keep['f'+m.id]=cache['f'+m.id];for(const m of[...sm,...im])keep['m'+m.id]=cache['m'+m.id];cache=keep;ls.set('rh-cache',cache);
+    note('');render();
+    const t=new Date();$('upd').textContent='最終更新 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+  }catch(e){
+    if(e instanceof AuthErr)showLogin('ログインの期限が切れました。もう一度ログインしてください。');
+    else{note('読み込みに失敗しました（'+e.message+'）。',true);$('upd').textContent='読み込めませんでした'}
+  }
+  loading=false;
+}
+
+/* ---------- 返信 ---------- */
+function buildBody(){
+  const b=cur,L=[surname(b.name)+'様','ご予約ありがとうございます。',`${b.mo}/${b.d} ${b.start}〜${b.end} ${b.label}`];
+  if($('oNew').checked)L.push('新規利用');if($('oKey').checked)L.push('キーボードレンタル ¥200');
+  L.push('大倉山スタジオ レッドハウス');return L.join('\n\n');
+}
+function resetSend(){const s=$('send');s.classList.remove('conf');s.textContent='送信';}
+function openSheet(id){
+  cur=books.find(b=>b.id===id);if(!cur)return;
+  $('oNew').checked=cur.isNew;$('oKey').checked=/キーボード/.test(cur.memo);
+  $('body').value=buildBody();$('serr').textContent='';resetSend();
+  $('shTo').textContent='宛先：'+cur.email+'　件名：'+SUBJ;$('sheet').classList.add('on');
+}
+function closeSheet(){$('sheet').classList.remove('on');cur=null}
+const u8b64=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(b)};
+function mime(to,subject,body){
+  return['To: '+to,'Subject: =?UTF-8?B?'+u8b64(subject)+'?=','MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',u8b64(body).replace(/.{76}/g,'$&\r\n')].join('\r\n');
+}
+async function doSend(){
+  const s=$('send');
+  if(!s.classList.contains('conf')){s.classList.add('conf');s.textContent='この内容で送信する';return}
+  if(sending||!cur)return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.email)){$('serr').textContent='メールアドレスが読み取れませんでした。Gmailから返信してください。';return}
+  sending=true;s.disabled=true;s.textContent='送信中…';
+  const b=cur,body=$('body').value;
+  try{
+    const raw=u8b64(mime(b.email,SUBJ,body)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    await api('messages/send',{method:'POST',body:JSON.stringify({raw})});
+    sent.unshift({to:[b.email],snippet:body.replace(/\s+/g,' '),from:STUDIO,date:Date.now()});
+    api('messages/'+b.id+'/modify',{method:'POST',body:JSON.stringify({removeLabelIds:['UNREAD']})}).catch(()=>{});
+    closeSheet();render();
+  }catch(e){
+    $('serr').textContent=e instanceof AuthErr?'ログインの期限が切れました。閉じてログインし直してから送ってください。':'送信できたか確認できませんでした（'+e.message+'）。Gmailの送信済みを確認してから、必要なら送り直してください。';
+    resetSend();
+  }
+  s.disabled=false;sending=false;
+}
+
+/* ---------- つなぎこみ ---------- */
+$('list').addEventListener('click',e=>{const x=e.target.closest('[data-r]');if(x)openSheet(x.dataset.r)});
+document.querySelector('.tabs').addEventListener('click',e=>{const x=e.target.closest('[data-t]');if(!x)return;tab=x.dataset.t;ls.set('rh-tab',tab);render()});
+$('note').addEventListener('click',e=>{if(e.target.id==='retry')load()});
+$('reload').addEventListener('click',load);
+$('loginBtn').addEventListener('click',login);
+$('logout').addEventListener('click',()=>{if(token&&window.google&&google.accounts.oauth2)google.accounts.oauth2.revoke(token.t,()=>{});token=null;ls.del('rh-token');ls.del('rh-cache');cache={};books=[];showLogin('ログアウトしました')});
+$('cancel').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('send').addEventListener('click',doSend);
+['oNew','oKey'].forEach(i=>$(i).addEventListener('change',()=>{$('body').value=buildBody();resetSend()}));
+$('body').addEventListener('input',resetSend);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&validToken())load()});
+setInterval(()=>{if(!document.hidden&&validToken())load()},180000);
+window.addEventListener('load',initClient);
+
+if(validToken()){$('login').style.display='none';$('main').style.display='block';load()}else showLogin();
+}
+</script>
+</body>
+</html>
