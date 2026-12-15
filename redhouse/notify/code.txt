@@ -1,18 +1,16 @@
-/**
- * レッドハウス予約 通知 (Google Apps Script)
- * スタジオのGoogleアカウントで script.google.com に貼り付けて使う。
- *  - 予約に一定時間返信していないとき
- *  - お客さんから予約後にメールが来たとき
- *  - 毎朝、今日の予約まとめ
- * を通知メールで知らせる。設定はウェブアプリの設定画面から変えられる。
- */
+// レッドハウス予約 通知 (Google Apps Script)
+// スタジオのGoogleアカウントで script.google.com に貼り付けて使う。
+// - 予約に一定時間返信していないとき
+// - お客さんから予約後にメールが来たとき
+// - 毎朝、今日の予約まとめ
+// を通知メールで知らせる。設定はウェブアプリの設定画面から変えられる。
 const STUDIO = 'studio.red.house2013@gmail.com';
 const APP_URL = 'https://muddys-games.com/redhouse/';
 const TZ = 'Asia/Tokyo';
 const DEF = { remind: true, remindHours: 1, contact: true, daily: true, dailyHour: 8, to: STUDIO };
 const WD = '日月火水木金土';
 
-/* ---------- 最初に1回だけ実行する ---------- */
+// ---------- 最初に1回だけ実行する ----------
 function setup() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('check').timeBased().everyMinutes(30).create();
@@ -26,7 +24,7 @@ function setup() {
   Logger.log('準備できました。30分ごとにチェックします。');
 }
 
-/* ---------- 設定 ---------- */
+// ---------- 設定 ----------
 function cfg() {
   const p = PropertiesService.getScriptProperties().getProperty('cfg');
   return Object.assign({}, DEF, p ? JSON.parse(p) : {});
@@ -48,7 +46,7 @@ function status() {
 }
 function getSettings() { return Object.assign({}, cfg(), status()); }
 
-/* ---------- 通知済みの記録 ---------- */
+// ---------- 通知済みの記録 ----------
 function loadDone() {
   const p = PropertiesService.getScriptProperties().getProperty('done');
   return p ? JSON.parse(p) : {};
@@ -59,7 +57,7 @@ function saveDone(d) {
   PropertiesService.getScriptProperties().setProperty('done', JSON.stringify(d));
 }
 
-/* ---------- Gmail の読み取り ---------- */
+// ---------- Gmail の読み取り ----------
 const norm = a => {
   a = String(a || '').trim().toLowerCase();
   const m = a.match(/[^\s<>,"]+@[^\s<>,"]+/); a = m ? m[0] : a;
@@ -112,14 +110,14 @@ function inboxMessages() {
   return out;
 }
 
-/* ---------- 表示用 ---------- */
+// ---------- 表示用 ----------
 const dayLabel = b => b.mo + '/' + b.d + '（' + WD[new Date(b.y, b.mo - 1, b.d).getDay()] + '）';
 const line = b => dayLabel(b) + ' ' + b.start + '〜' + b.end + '　' + b.name + '様　' + b.type + (b.memo ? '\n　特記事項：' + b.memo : '');
 function send(subject, body) {
   GmailApp.sendEmail(cfg().to, subject, body + '\n\n予約アプリ：' + APP_URL, { name: '予約通知' });
 }
 
-/* ---------- 30分ごとに動く本体 ---------- */
+// ---------- 30分ごとに動く本体 ----------
 function check() {
   const lock = LockService.getScriptLock(); if (!lock.tryLock(1000)) return;
   try {
@@ -176,7 +174,7 @@ function testMail() {
   return '送信しました：' + cfg().to;
 }
 
-/* ---------- 設定画面 (ウェブアプリ) ---------- */
+// ---------- 設定画面 (ウェブアプリ) ----------
 function doGet() {
   return HtmlService.createHtmlOutput(SETTINGS_HTML).setTitle('予約通知の設定')
     .addMetaTag('viewport', 'width=device-width,initial-scale=1');
