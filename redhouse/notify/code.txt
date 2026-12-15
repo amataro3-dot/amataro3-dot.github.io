@@ -9,7 +9,7 @@
 const STUDIO = 'studio.red.house2013@gmail.com';
 const APP_URL = 'https://muddys-games.com/redhouse/';
 const TZ = 'Asia/Tokyo';
-const DEF = { remind: true, remindHours: 2, contact: true, daily: true, dailyHour: 8, to: STUDIO };
+const DEF = { remind: true, remindHours: 1, contact: true, daily: true, dailyHour: 8, to: STUDIO };
 const WD = '日月火水木金土';
 
 /* ---------- 最初に1回だけ実行する ---------- */
@@ -34,7 +34,7 @@ function cfg() {
 function saveCfg(c) {
   const to = String(c.to || '').split(/[,\s、]+/).map(s => s.trim()).filter(s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s));
   const v = {
-    remind: !!c.remind, remindHours: Math.min(24, Math.max(1, Number(c.remindHours) || 2)),
+    remind: !!c.remind, remindHours: Math.min(24, Math.max(1, Number(c.remindHours) || 1)),
     contact: !!c.contact,
     daily: !!c.daily, dailyHour: Math.min(22, Math.max(5, Number(c.dailyHour) || 8)),
     to: (to.length ? to : [STUDIO]).join(','),
