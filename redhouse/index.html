@@ -92,7 +92,7 @@ main{max-width:760px;margin:0 auto;padding:12px 16px 60px}
 <div class="tabs" role="group" aria-label="表示">
 <button type="button" data-t="un" aria-pressed="true">未返信</button>
 <button type="button" data-t="up" aria-pressed="false">今後すべて</button>
-<button type="button" data-t="past" aria-pressed="false">過去2週間</button>
+<button type="button" data-t="past" aria-pressed="false">過去</button>
 </div>
 <div id="note"></div>
 <div id="list"><p class="empty">読み込み中…</p></div>
@@ -251,7 +251,7 @@ function render(){
   $('sUp').textContent=up.length;
   $('sMsg').textContent=up.filter(b=>b.msgs.length).length;
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tab));
-  const L=tab==='un'?up.filter(b=>b.st==='un'):tab==='up'?up:books.filter(b=>b.key<tk&&b.key>=pk);
+  const L=tab==='un'?up.filter(b=>b.st==='un'):tab==='up'?up:books.filter(b=>b.key<tk);
   L.sort((a,c)=>tab==='past'?(c.key-a.key||c.start.localeCompare(a.start)):(a.key-c.key||a.start.localeCompare(c.start)));
   if(!L.length){$('list').innerHTML='<p class="empty">'+(tab==='un'?'未返信の予約はありません':'予約はありません')+'</p>';return}
   let h='',last=0;
@@ -274,9 +274,9 @@ async function load(){
   loading=true;$('upd').textContent='Gmailから読み込み中…';
   try{
     done=0;
-    const n=await ids('subject:予約受け付けのお知らせ newer_than:40d',120);
-    const s=await ids('in:sent subject:レッドハウス newer_than:50d',150);
-    const i=await ids('in:inbox newer_than:21d -from:'+STUDIO+' -subject:予約受け付けのお知らせ',60);
+    const n=await ids('subject:予約受け付けのお知らせ newer_than:7d',60);
+    const s=await ids('in:sent subject:レッドハウス newer_than:8d',60);
+    const i=await ids('in:inbox newer_than:7d -from:'+STUDIO+' -subject:予約受け付けのお知らせ',30);
     const nm=await pool(n,x=>getMeta(x.id,true));
     const sm=await pool(s,x=>getMeta(x.id,false));
     const im=await pool(i,x=>getMeta(x.id,false));
