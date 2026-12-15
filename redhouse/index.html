@@ -177,11 +177,17 @@ function login(){
 
 /* ---------- Gmail API ---------- */
 class AuthErr extends Error{}
-async function api(path,opt={}){
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function api(path,opt={},tries=0){
   if(!validToken())throw new AuthErr('expired');
   const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token.t,...(opt.body?{'Content-Type':'application/json'}:{})}});
   if(r.status===401){token=null;ls.del('rh-token');throw new AuthErr('401')}
-  if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw new Error(r.status+' '+m)}
+  if(!r.ok){
+    let m='';try{m=(await r.json()).error.message}catch(e){}
+    // 回数制限は少し待ってやり直す(送信はやり直さない)
+    if((r.status===429||(r.status===403&&/quota|rate/i.test(m)))&&tries<5&&!(opt.method==='POST'&&/send$/.test(path))){await sleep(3000*(tries+1)+Math.random()*1000);return api(path,opt,tries+1)}
+    throw new Error(r.status+' '+m);
+  }
   return r.json();
 }
 async function ids(q,max){
@@ -192,7 +198,7 @@ async function ids(q,max){
   }
   return out.slice(0,max);
 }
-async function pool(items,fn,n=8){const res=new Array(items.length);let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;res[k]=await fn(items[k])}}));return res}
+async function pool(items,fn,n=3){const res=new Array(items.length);let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;res[k]=await fn(items[k])}}));return res}
 const hdr=(m,name)=>((m.payload&&m.payload.headers)||[]).find(h=>h.name.toLowerCase()===name.toLowerCase())?.value||'';
 function b64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
 function bodyText(p){
@@ -207,8 +213,9 @@ async function getMeta(id,full){
   const m=await api('messages/'+id+(full?'?format=full':'?format=metadata&metadataHeaders=From&metadataHeaders=To'));
   const o={id:m.id,thread:m.threadId,date:+m.internalDate,from:addrs(hdr(m,'From'))[0]||'',to:addrs(hdr(m,'To')),snippet:dec(m.snippet||''),labels:m.labelIds||[]};
   if(full)o.text=bodyText(m.payload)||o.snippet;
-  cache[k]=o;return o;
+  cache[k]=o;done++;if(done%10===0){$('upd').textContent='Gmailから読み込み中… '+done+'件';ls.set('rh-cache',cache)}return o;
 }
+let done=0;
 
 /* ---------- 予約メールの読み取り ---------- */
 function kind(t){if(/2名/.test(t))return['2名','2名様利用'];if(/個人/.test(t))return['個人','個人利用'];if(/通常|グループ|バンド/.test(t))return['グループ','グループ利用'];return[t||'—',t||''];}
@@ -266,12 +273,13 @@ async function load(){
   if(loading)return;if(!validToken()){showLogin();return}
   loading=true;$('upd').textContent='Gmailから読み込み中…';
   try{
-    const [n,s,i]=await Promise.all([
-      ids('subject:予約受け付けのお知らせ newer_than:45d',150),
-      ids('in:sent subject:レッドハウス newer_than:60d',200),
-      ids('in:inbox newer_than:30d -from:'+STUDIO+' -subject:予約受け付けのお知らせ',100)
-    ]);
-    const [nm,sm,im]=await Promise.all([pool(n,x=>getMeta(x.id,true)),pool(s,x=>getMeta(x.id,false)),pool(i,x=>getMeta(x.id,false))]);
+    done=0;
+    const n=await ids('subject:予約受け付けのお知らせ newer_than:40d',120);
+    const s=await ids('in:sent subject:レッドハウス newer_than:50d',150);
+    const i=await ids('in:inbox newer_than:21d -from:'+STUDIO+' -subject:予約受け付けのお知らせ',60);
+    const nm=await pool(n,x=>getMeta(x.id,true));
+    const sm=await pool(s,x=>getMeta(x.id,false));
+    const im=await pool(i,x=>getMeta(x.id,false));
     books=nm.filter(m=>norm(m.from)===STUDIO).map(parse).filter(Boolean);
     sent=sm.filter(m=>norm(m.from)===STUDIO);inbox=im;
     // キャッシュは今回使った分だけ残す
@@ -279,6 +287,7 @@ async function load(){
     note('');render();
     const t=new Date();$('upd').textContent='最終更新 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
   }catch(e){
+    ls.set('rh-cache',cache);
     if(e instanceof AuthErr)showLogin('ログインの期限が切れました。もう一度ログインしてください。');
     else{note('読み込みに失敗しました（'+e.message+'）。',true);$('upd').textContent='読み込めませんでした'}
   }
