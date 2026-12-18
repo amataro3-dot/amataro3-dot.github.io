@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>BANNER RAID 遊び方｜Muddy's Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- アプリ風(PWA): ホーム画面に追加できるようにする。アイコンとmanifestはサイトのトップ(amataro3-dot.github.io)にある -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#2b1a10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muddy's Games">
+<meta name="description" content="BANNER RAIDの遊び方。キャラを出撃させて相手の城を落とす、スマホで遊べるリアルタイム対戦ゲームのルールを説明します。12体のキャラ、呪文、城と中継所、オンライン対戦(8人まで)。">
+<link rel="canonical" href="https://muddys-games.com/howto-banner-raid.html">
+<link rel="alternate" hreflang="ja" href="https://muddys-games.com/howto-banner-raid.html">
+<link rel="alternate" hreflang="en" href="https://muddys-games.com/en/howto-banner-raid.html">
+<link rel="alternate" hreflang="ko" href="https://muddys-games.com/ko/howto-banner-raid.html">
+<link rel="alternate" hreflang="x-default" href="https://muddys-games.com/en/howto-banner-raid.html">
+<style>
+body{margin:0 auto;max-width:560px;padding:16px;font:16px/1.8 sans-serif;background:#f7f7f2;color:#222}
+h1{font-size:24px;margin:12px 0 4px}
+.lead{color:#555;margin:0 0 16px}
+h2{font-size:18px;margin:28px 0 8px;border-left:5px solid #2874a6;padding-left:8px}
+h3{font-size:16px;margin:16px 0 4px}
+.box{background:#fff;border-radius:12px;padding:4px 16px 16px;box-shadow:0 1px 4px #0002}
+a{color:#2874a6}
+ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 4px;text-align:left;vertical-align:top}th{background:#f0f4f8}
+.play{display:block;text-align:center;background:#2874a6;color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;margin:20px 0}
+.tip{background:#fff8e1;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+footer{margin-top:28px;text-align:center;font-size:14px;color:#666}
+footer a{margin:0 6px;white-space:nowrap}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/bar.css?v=2"><!-- Google向け: よくある質問 -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "お金はかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "無料です。アプリのインストールも会員登録もいりません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhone でも Android でも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。スマホのブラウザ(iPhone は Safari、Android は Chrome など)で開くだけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "離れた場所にいる友だちとも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。ルームの4けたの番号を、LINE などで伝えてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "何人で遊べますか？ ひとりでも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "オンラインは1つの部屋に8人まで入れます。1試合は1対1、チーム戦なら最大4対4です。ひとりのときは「ひとりで練習(CPU対戦)」でコンピューターと遊べます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "試合の途中で接続が切れたら、どうなりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "試合を止めて、60秒待ちます。60秒以内に戻れば(ページを読み直しても)、続きから遊べます。60秒たっても戻らないと、その人は試合から外れます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "間違えて部屋から出てしまいました。",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "部屋コードは、出たあとも入力欄に残っているので、「入る」を押すだけで戻れます。ページを読み直したときは、自動で前の部屋に戻ります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "つながらない・動かないときは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いったんタブを閉じて、開き直してください。電波の弱い所では、つながりにくいことがあります。"
+   }
+  }
+ ]
+}
+</script>
+</head><body>
+<p class="langs" style="text-align:right;font-size:13px;margin:0 0 4px"><b>日本語</b> · <a href="/en/howto-banner-raid.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('muddys-lang','en')}catch(e){}">English</a> · <a href="/ko/howto-banner-raid.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('muddys-lang','ko')}catch(e){}">한국어</a></p>
+<p><a href="/">← Muddy's Games トップ</a></p>
+<h1>BANNER RAID の遊び方</h1>
+<p class="lead">キャラを出撃させて、相手の城を落とすリアルタイム対戦ゲームです。12体の中から4体と呪文を1つ選んで、道を攻めたり守ったりします。</p>
+<a class="play" href="/banner-raid/?lang=ja">BANNER RAID で遊ぶ</a>
+<div class="box">
+<h2>遊べる人数</h2>
+<p>ひとりで遊ぶときは「ひとりで練習(CPU対戦)」で、コンピューター(CPU)と戦えます。CPUの強さは「かんたん・ふつう・むずかしい」から選べます。</p>
+<p>オンライン対戦は、1つの部屋に8人まで。ホストが遊び方を選びます。</p>
+<ul>
+<li><b>フロア式</b>:A〜Dのフロアに2人ずつ座ると、そろったフロアがいっせいに始まります(最大4試合)。座らない人は、好きな試合を観戦できます。</li>
+<li><b>トーナメント</b>:入っている人で、くじびきのトーナメントをします。負けた人は観戦です。</li>
+<li><b>チーム戦</b>:青と赤に分かれて戦います(1対1〜4対4)。城と城の一撃はチームで共有、コインと4体は1人ずつです。</li>
+</ul>
+
+<h2>はじめかた(オンライン)</h2>
+<ol>
+<li>「オンライン対戦(8人まで)」を押して、名前を入れて「部屋を作る」を押します。</li>
+<li>画面に出た4けたの部屋コードを、みんなに伝えます。</li>
+<li>みんなはコードを入れて「入る」を押します。</li>
+<li>ホストが遊び方を選んで、試合を始めます。</li>
+</ol>
+
+<h2>キャラと呪文を選ぶ</h2>
+<p>試合の前に、12体のキャラから<b>4体</b>と、<b>呪文を1つ</b>選びます。相手と同時にこっそり選んで、2人とも決めたら、いっせいに見せてスタートです。同じキャラを選んでもかまいません。</p>
+<p>キャラを1回タップすると性能カードが出て、HP・攻撃・射程・値段などが見られます。◀ ▶ で Lv2・Lv3 の姿も見られます。「決定」で選びます。</p>
+
+<h2>戦い方</h2>
+<ul>
+<li>自分の城はいつも画面の下、相手の城は上です。道は左・真ん中・右の3本です。</li>
+<li>コインは時間でたまります(敵を倒しても少しもらえます)。</li>
+<li>下のキャラのボタンを指で押さえたまま、道までドラッグして離すと、その道に出撃します。</li>
+<li>出たキャラは相手の城へ向かって歩き、敵とぶつかると戦います。倒れたら消えます。</li>
+<li>同じキャラは、出したあと少し待たないと次を出せません(強いキャラほど長い)。</li>
+<li>試合中にコインでレベルを上げられます(Lv3まで)。ナイト・アーチャー・メイジ・クレリックは、Lv3で別のキャラに進化します。</li>
+<li>城には<b>城の一撃</b>のゲージがあります。たまったら道を1本選んで撃つと、城の前の敵をまとめて攻撃して押し返します。</li>
+</ul>
+
+<h2>城と中継所</h2>
+<ul>
+<li>城は1人3つ(左・真ん中・右)。左右はHP 1000、真ん中は1500です。</li>
+<li>左右の道のまん中には<b>中継所</b>があります。最初はだれのものでもなく、先にHPを削りきった側の陣地になります。</li>
+<li>相手の中継所は通れません(壁になります)。削りきれば取り返せます。中継所を取っているあいだは、コインが多くたまります。</li>
+<li>左右の城を落とすと、その道は中継所から曲がって、相手の真ん中の城へ向かいます。</li>
+<li>自分の城が落ちた道には、キャラを出せません。</li>
+</ul>
+
+<h2>勝ち負け</h2>
+<p>相手の城を<b>2つ</b>落としたら勝ちです。5分たっても決まらないときは、落とした城の数が多いほう、同じなら残っている城のHPの合計が多いほうの勝ちです。</p>
+
+<h2>呪文</h2>
+<table>
+<tr><th>呪文</th><th>効き目</th><th>コイン</th></tr>
+<tr><td>🌩️ 雷</td><td>選んだ道の敵ぜんぶに大ダメージ(城には当たらない)</td><td>150</td></tr>
+<tr><td>❄️ 氷</td><td>選んだ道の敵を5秒こおらせて、止める</td><td>70</td></tr>
+<tr><td>🍃 追い風</td><td>8秒、味方みんなの歩く速さと攻撃の速さが上がる</td><td>60</td></tr>
+</table>
+<p>呪文に待ち時間はありません。コインがあれば何回でも使えます。雷と氷は道へドラッグ、追い風はタップで使います。</p>
+
+<h2>キャラ12体</h2>
+<table>
+<tr><th>キャラ</th><th>役割</th><th>とくちょう</th></tr>
+<tr><td>ソード</td><td>アタッカー</td><td>近くの1体に大ダメージ。安くてすぐ出せる</td></tr>
+<tr><td>アーチャー</td><td>アタッカー</td><td>遠くから速く撃つ。Lv3でスナイパーに進化</td></tr>
+<tr><td>メイジ</td><td>アタッカー</td><td>まとめて攻撃。Lv3でフロスト(敵を遅くする)に進化</td></tr>
+<tr><td>ランサー</td><td>アタッカー</td><td>少し遠くから突いて、前に並んだ敵にまとめて当たる</td></tr>
+<tr><td>シノビ</td><td>アタッカー</td><td>1回で3人出る、いちばん速いキャラ。HPの多い敵に強い</td></tr>
+<tr><td>ナイト</td><td>タンク</td><td>HPが高く、前で敵を止める。Lv3でパラディンに進化</td></tr>
+<tr><td>ヴァイキング</td><td>タンク</td><td>石のハンマーで戦う、がんじょうな戦士</td></tr>
+<tr><td>ゴーレム</td><td>タンク</td><td>HPがとても多い石の巨人。とても高くて、とても遅い</td></tr>
+<tr><td>クレリック</td><td>ヒーラー</td><td>味方を大きく回復。Lv3でシャーマン(まわりみんなを回復)に進化</td></tr>
+<tr><td>バード</td><td>サポート</td><td>まわりの味方の攻撃を速くする</td></tr>
+<tr><td>マーチャント</td><td>サポート</td><td>戦わない。出ているあいだ、コインのたまる速さが上がる</td></tr>
+<tr><td>エンジニア</td><td>サポート</td><td>戦わない。けずられた城や中継所を直す</td></tr>
+</table>
+
+<h2>勝つためのコツ</h2>
+<div class="tip">💡 タンクを先に出して、うしろからアタッカーやヒーラーを出すと、長く戦えます。</div>
+<div class="tip">💡 中継所を取るとコインが増えます。早めに左右の道へ出して、中継所を取りに行きましょう。</div>
+<div class="tip">💡 城の一撃は、敵がたくさん城に近づいたときまでとっておくと効果が大きいです。</div>
+<div class="tip">💡 相手が1本の道に集中してきたら、氷や雷でまとめて止めましょう。</div>
+
+<!-- FAQ -->
+<h2 id="faq">よくある質問</h2>
+<h3>Q. お金はかかりますか？</h3>
+<p>無料です。アプリのインストールも会員登録もいりません。</p>
+<h3>Q. iPhone でも Android でも遊べますか？</h3>
+<p>遊べます。スマホのブラウザ(iPhone は Safari、Android は Chrome など)で開くだけです。</p>
+<h3>Q. 離れた場所にいる友だちとも遊べますか？</h3>
+<p>遊べます。ルームの4けたの番号を、LINE などで伝えてください。</p>
+<h3>Q. 何人で遊べますか？ ひとりでも遊べますか？</h3>
+<p>オンラインは1つの部屋に8人まで入れます。1試合は1対1、チーム戦なら最大4対4です。ひとりのときは「ひとりで練習(CPU対戦)」でコンピューターと遊べます。</p>
+<h3>Q. 試合の途中で接続が切れたら、どうなりますか？</h3>
+<p>試合を止めて、60秒待ちます。60秒以内に戻れば(ページを読み直しても)、続きから遊べます。60秒たっても戻らないと、その人は試合から外れます。</p>
+<h3>Q. 間違えて部屋から出てしまいました。</h3>
+<p>部屋コードは、出たあとも入力欄に残っているので、「入る」を押すだけで戻れます。ページを読み直したときは、自動で前の部屋に戻ります。</p>
+<h3>Q. つながらない・動かないときは？</h3>
+<p>いったんタブを閉じて、開き直してください。電波の弱い所では、つながりにくいことがあります。</p>
+</div>
+<a class="play" href="/banner-raid/?lang=ja">BANNER RAID で遊ぶ</a>
+<footer>
+<a href="/about.html">運営者情報</a><a href="/contact.html">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a>
+<p>© 2026 muddys-games運営</p>
+</footer>
+</body></html>

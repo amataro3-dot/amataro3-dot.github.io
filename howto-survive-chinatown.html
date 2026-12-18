@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>SURVIVE CHINATOWN 遊び方｜Muddy's Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- アプリ風(PWA): ホーム画面に追加できるようにする。アイコンとmanifestはサイトのトップ(amataro3-dot.github.io)にある -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#2b1a10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muddy's Games">
+<meta name="description" content="SURVIVE CHINATOWNの遊び方。夜のチャイナタウンを車と足で走り回る、スマホ横向きの3Dアクションゲーム。ひとり用のミッションと、2〜4人のオンライン対戦(配達競争・レース・鬼ごっこ・ケイドロ・サバイバル)のルールを説明します。">
+<link rel="canonical" href="https://muddys-games.com/howto-survive-chinatown.html">
+<link rel="alternate" hreflang="ja" href="https://muddys-games.com/howto-survive-chinatown.html">
+<link rel="alternate" hreflang="en" href="https://muddys-games.com/en/howto-survive-chinatown.html">
+<link rel="alternate" hreflang="ko" href="https://muddys-games.com/ko/howto-survive-chinatown.html">
+<link rel="alternate" hreflang="x-default" href="https://muddys-games.com/en/howto-survive-chinatown.html">
+<style>
+body{margin:0 auto;max-width:560px;padding:16px;font:16px/1.8 sans-serif;background:#f7f7f2;color:#222}
+h1{font-size:24px;margin:12px 0 4px}
+.lead{color:#555;margin:0 0 16px}
+h2{font-size:18px;margin:28px 0 8px;border-left:5px solid #2874a6;padding-left:8px}
+h3{font-size:16px;margin:16px 0 4px}
+.box{background:#fff;border-radius:12px;padding:4px 16px 16px;box-shadow:0 1px 4px #0002}
+a{color:#2874a6}
+ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 4px;text-align:left;vertical-align:top}th{background:#f0f4f8}
+.play{display:block;text-align:center;background:#2874a6;color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;margin:20px 0}
+.tip{background:#fff8e1;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+footer{margin-top:28px;text-align:center;font-size:14px;color:#666}
+footer a{margin:0 6px;white-space:nowrap}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/bar.css?v=2"><!-- Google向け: よくある質問 -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "お金はかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "無料です。アプリのインストールも会員登録もいりません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhone でも Android でも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。スマホのブラウザ(iPhone は Safari、Android は Chrome など)で開くだけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "離れた場所にいる友だちとも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。ルームの4けたの番号を、LINE などで伝えてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "何人で遊べますか？ ひとりでも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ひとりで遊ぶミッションがメインです。オンライン対戦は2〜4人で遊べます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "パソコンでも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "このゲームはスマホ専用です。スマホを横向きにして遊んでください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "対戦の途中でやめたら、どうなりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "自分だけ抜けて待合室にもどります。試合はほかの人で続きます。ホストがやめたときは、全員が待合室にもどります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "つながらない・動かないときは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いったんタブを閉じて、開き直してください。電波の弱い所では、つながりにくいことがあります。"
+   }
+  }
+ ]
+}
+</script>
+</head><body>
+<p class="langs" style="text-align:right;font-size:13px;margin:0 0 4px"><b>日本語</b> · <a href="/en/howto-survive-chinatown.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('muddys-lang','en')}catch(e){}">English</a> · <a href="/ko/howto-survive-chinatown.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('muddys-lang','ko')}catch(e){}">한국어</a></p>
+<p><a href="/">← Muddy's Games トップ</a></p>
+<h1>SURVIVE CHINATOWN の遊び方</h1>
+<p class="lead">夜のチャイナタウンを、走ったり車を奪ったりしながら生きのびる3Dアクションゲームです。ひとりでミッションを進めるほか、2〜4人のオンライン対戦もできます。</p>
+<a class="play" href="/survive-chinatown/?lang=ja">SURVIVE CHINATOWN で遊ぶ</a>
+<div class="box">
+<h2>遊ぶ前に</h2>
+<ul>
+<li>このゲームは<b>スマホを横向き</b>にして遊びます。たて向きのときは「スマホを横にしてね」と出ます。</li>
+<li>スマホ用のゲームです。パソコンの操作には対応していません。</li>
+<li>最初の画面で「ひとりで遊ぶ(ミッション)」か「みんなで対戦(オンライン)」を選びます。</li>
+</ul>
+
+<h2>操作</h2>
+<ul>
+<li>左下のスティックで歩きます。「ダッシュ」で走ります。スティック以外の場所をドラッグすると、カメラが回ります。</li>
+<li>車に近づくと「乗る／降りる」が光ります。止まっている車も、走っている車も乗れます。車は「アクセル」「ブレーキ」「バック」のボタンとスティックで走ります。</li>
+<li>「話す」で、近くの街の人に話しかけます。</li>
+<li>右下の「こうげき」ボタンで攻撃します。素手や刀は、近くの敵に自動で向いて攻撃します。</li>
+<li>ピストルなどは、こうげきボタンをねらう方向に倒すと照準線が出て、離すと撃ちます。軽くタップすると、向いている方へ撃ちます。</li>
+<li>「武器を変える」ボタンで、持っている武器を順番に切りかえます。回復アイテムは「回復」ボタンで使います。</li>
+</ul>
+
+<h2>ひとりで遊ぶ(ミッション)</h2>
+<p>いなくなった妹をさがしにチャイナタウンへ来た主人公が、借金を背負わされ、マフィアのお使いをしながら街で生きのびるお話です。選んだ道によって、終わり方がいくつかあります。</p>
+<ul>
+<li>最初は、車の乗り方や配達を覚えるミッションを順番に進めます。</li>
+<li>そのあとは、街の光るマークに行くと、好きな順番でミッションを受けられます。</li>
+<li>ミッションのごほうびのお金で、武器屋で武器や弾を、薬屋で回復アイテムや防弾チョッキを買えます。</li>
+<li>体力が0になると、病院で目がさめます。お金が少し減り、持っていた武器はなくなります。</li>
+</ul>
+
+<h2>手配度(★)と警察</h2>
+<ul>
+<li>人をはねたり、走っている車を奪ったりすると、手配度の★が上がります。</li>
+<li>★の数だけパトカーが追いかけてきます。パトカーの近くで止まると逮捕されて、お金が減ります。</li>
+<li>パトカーから十分に離れて逃げ続けると、★は少しずつ下がります。</li>
+</ul>
+
+<h2>みんなで対戦(オンライン・2〜4人)</h2>
+<ol>
+<li>「みんなで対戦(オンライン)」を押して、名前を入れて「ルームを作る」を押します。</li>
+<li>4けたのルームコードを、みんなに伝えます。みんなはコードを入れて入ります。</li>
+<li>ホストが待合室でルールと時間(昼・夕方・夜)を選んで、スタートします。</li>
+</ol>
+<table>
+<tr><th>ルール</th><th>勝ち方</th></tr>
+<tr><td>配達競争</td><td>街に出る荷物を拾って、届け先まで運ぶ。持っている人にぶつかると荷物を奪える。先に3点取った人の勝ち</td></tr>
+<tr><td>レース</td><td>道の上の光(チェックポイント)を順番に通る。8つ全部通った人の勝ち</td></tr>
+<tr><td>鬼ごっこ</td><td>鬼がぶつかると鬼が交代。3分たったときに鬼だった人の負け</td></tr>
+<tr><td>ケイドロ</td><td>警察がパトカーで追いかける。つかまった人は警察の仲間になる。4分逃げ切った人の勝ち</td></tr>
+<tr><td>サバイバル</td><td>素手で始まり、道に落ちている武器を拾って戦う。3分でたおした数がいちばん多い人の勝ち</td></tr>
+</table>
+
+<h2>勝つためのコツ</h2>
+<div class="tip">💡 ミッションの前に、薬屋で回復アイテムを買っておくと安心です。</div>
+<div class="tip">💡 ★が上がったら、細い道や市場の中に入ってパトカーをまきましょう。</div>
+<div class="tip">💡 配達競争では、荷物を持っている人の赤い光を追いかけて、ぶつかって奪うのも作戦です。</div>
+
+<!-- FAQ -->
+<h2 id="faq">よくある質問</h2>
+<h3>Q. お金はかかりますか？</h3>
+<p>無料です。アプリのインストールも会員登録もいりません。</p>
+<h3>Q. iPhone でも Android でも遊べますか？</h3>
+<p>遊べます。スマホのブラウザ(iPhone は Safari、Android は Chrome など)で開くだけです。</p>
+<h3>Q. 離れた場所にいる友だちとも遊べますか？</h3>
+<p>遊べます。ルームの4けたの番号を、LINE などで伝えてください。</p>
+<h3>Q. 何人で遊べますか？ ひとりでも遊べますか？</h3>
+<p>ひとりで遊ぶミッションがメインです。オンライン対戦は2〜4人で遊べます。</p>
+<h3>Q. パソコンでも遊べますか？</h3>
+<p>このゲームはスマホ専用です。スマホを横向きにして遊んでください。</p>
+<h3>Q. 対戦の途中でやめたら、どうなりますか？</h3>
+<p>自分だけ抜けて待合室にもどります。試合はほかの人で続きます。ホストがやめたときは、全員が待合室にもどります。</p>
+<h3>Q. つながらない・動かないときは？</h3>
+<p>いったんタブを閉じて、開き直してください。電波の弱い所では、つながりにくいことがあります。</p>
+</div>
+<a class="play" href="/survive-chinatown/?lang=ja">SURVIVE CHINATOWN で遊ぶ</a>
+<footer>
+<a href="/about.html">運営者情報</a><a href="/contact.html">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a>
+<p>© 2026 muddys-games運営</p>
+</footer>
+</body></html>
