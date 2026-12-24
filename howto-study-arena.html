@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>Study Arena 遊び方｜Muddy's Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- アプリ風(PWA): ホーム画面に追加できるようにする。アイコンとmanifestはサイトのトップ(amataro3-dot.github.io)にある -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#2b1a10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muddy's Games">
+<meta name="description" content="Study Arena(スタディアリーナ)の遊び方。小学1〜6年のテストを、スマホに手書きで解いて点数を競うゲームです。点数のつけ方、漢字の書き順、公式戦、ダブルス、4人でチャレンジのルールを説明します。">
+<link rel="canonical" href="https://muddys-games.com/howto-study-arena.html">
+<link rel="alternate" hreflang="ja" href="https://muddys-games.com/howto-study-arena.html">
+<link rel="alternate" hreflang="en" href="https://muddys-games.com/en/howto-study-arena.html">
+<link rel="alternate" hreflang="ko" href="https://muddys-games.com/ko/howto-study-arena.html">
+<link rel="alternate" hreflang="x-default" href="https://muddys-games.com/en/howto-study-arena.html">
+<style>
+body{margin:0 auto;max-width:560px;padding:16px;font:16px/1.8 sans-serif;background:#f7f7f2;color:#222}
+h1{font-size:24px;margin:12px 0 4px}
+.lead{color:#555;margin:0 0 16px}
+h2{font-size:18px;margin:28px 0 8px;border-left:5px solid #2874a6;padding-left:8px}
+h3{font-size:16px;margin:16px 0 4px}
+.box{background:#fff;border-radius:12px;padding:4px 16px 16px;box-shadow:0 1px 4px #0002}
+a{color:#2874a6}
+ol,ul{padding-left:1.3em;margin:6px 0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+td,th{border-bottom:1px solid #ddd;padding:5px 4px;text-align:left;vertical-align:top}th{background:#f0f4f8}
+.play{display:block;text-align:center;background:#2874a6;color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;margin:20px 0}
+.tip{background:#fff8e1;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+footer{margin-top:28px;text-align:center;font-size:14px;color:#666}
+footer a{margin:0 6px;white-space:nowrap}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/bar.css?v=2"><!-- Google向け: よくある質問 -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "お金はかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "無料です。アプリのインストールも会員登録もいりません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhone でも Android でも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。スマホのブラウザ(iPhone は Safari、Android は Chrome など)で開くだけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "離れた場所にいる友だちとも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。ルームの4けたの番号を、LINE などで伝えてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ひとりでも遊べますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "遊べます。最初の画面の「ひとりで練習」で、学年と教科を選んでください。ダブルスは2人、4人でチャレンジは4人から遊べます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "書いた字が、ちがう字に読まれます。",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "答えのらんの字を押すと、その字だけ書き直せます。右上の「1字ずつ」に切りかえて、1字ずつ書く方法もあります。「っ」「ゃ」などの小さい字は、書いたあとに「小」を押してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "漢字の答えがわからないとき、ひらがなで書いてもいいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "理科と社会の書く問題は、ひらがなでも正解です。国語の漢字の書き取りは、漢字で書いてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "テストの途中でページを読み直したら、どうなりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同じテストにもどって、続きから解けます。残り時間は進んだままです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "書いた字は、どこかに送られますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ルームで遊ぶと、書いた字は「みんなの答え」で見せるために、同じルームの人に送られます。それとは別に、結果の画面で「手書きを送って協力する」を押したときだけ、読み取りをよくするために、名前なしで送られます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "つながらない・動かないときは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いったんタブを閉じて、開き直してください。電波の弱い所では、つながりにくいことがあります。"
+   }
+  }
+ ]
+}
+</script>
+</head><body>
+<p class="langs" style="text-align:right;font-size:13px;margin:0 0 4px"><b>日本語</b> · <a href="/en/howto-study-arena.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('muddys-lang','en')}catch(e){}">English</a> · <a href="/ko/howto-study-arena.html" hreflang="ko" lang="ko" onclick="try{localStorage.setItem('muddys-lang','ko')}catch(e){}">한국어</a></p>
+<p><a href="/">← Muddy's Games トップ</a></p>
+<h1>Study Arena の遊び方</h1>
+<p class="lead">小学校のテストを、スマホに手書きで解いて点数を競うゲームです。最大8人が同じテストを5分で解きます。漢字は書き順も点数に入ります。</p>
+<figure class="shot" style="margin:14px 0 16px;text-align:center"><img src="/img/sa.webp" width="560" height="300" alt="Study Arena のゲーム画面。左は漢字の「星」をマスに手書きしているところ、右は「みんなの答え」で4人の字に〇と✕がついているところ" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.45)"><figcaption style="margin-top:6px;font-size:13px;opacity:.85">実際のゲーム画面</figcaption></figure>
+<a class="play" href="/study-arena/?lang=ja">Study Arena で遊ぶ</a>
+<div class="box">
+<h2>遊べる人数</h2>
+<p>1つのルームに8人まで入れます。ひとりのときは「ひとりで練習」で、同じ形のテストを解けます。</p>
+<table>
+<tr><th>遊び方</th><th>人数</th></tr>
+<tr><td>テスト</td><td>1〜8人(ひとりで練習もできる)</td></tr>
+<tr><td>ダブルス</td><td>2人1組で、1〜4組</td></tr>
+<tr><td>4人でチャレンジ</td><td>4人(ほかの人は観戦)</td></tr>
+</table>
+
+<h2>はじめかた</h2>
+<ol>
+<li>名前を入れて「ルームを作成」を押します。</li>
+<li>画面に出た4けたのルームIDを、みんなに伝えます。</li>
+<li>みんなは番号を入れて「入室する」を押します。</li>
+<li>管理者(👑)が、遊び方・学年・教科を選んで「スタート」を押します。</li>
+</ol>
+
+<h2>テスト</h2>
+<ol>
+<li>全員に同じ問題が出ます。時間は<b>5分</b>。好きな問題から、自分のペースで解けます。</li>
+<li>漢字・ひらがな・カタカナ・英語は、指で書きます。数字と、選ぶ問題はボタンで答えます。</li>
+<li>算数には、計算メモを書くわくがあります。メモは点数に入りません。</li>
+<li>終わったら提出。5分たつと、自動で提出されます。</li>
+<li>点数がいちばん高い人の勝ちです。同じ点数なら引き分けで、早さは関係ありません。</li>
+</ol>
+<table>
+<tr><th>教科</th><th>学年</th><th>問題の数</th></tr>
+<tr><td>国語</td><td>小1〜小6</td><td>10問</td></tr>
+<tr><td>算数</td><td>小1〜小6</td><td>12問</td></tr>
+<tr><td>理科・社会</td><td>小3〜小6</td><td>10問ずつ</td></tr>
+<tr><td>英語</td><td>小5・小6</td><td>10問</td></tr>
+<tr><td>全教科</td><td>小3〜小6</td><td>15〜16問</td></tr>
+</table>
+
+<h2>点数のつけ方</h2>
+<ul>
+<li>1問10点です。</li>
+<li>漢字の書き取りは、<b>形が正しいと8点、書き順も合っていると+2点</b>。1画でもちがう順番で書くと、+2点はもらえません。線を書く向きは見ません。</li>
+<li>2字の熟語は、1字5点ずつです。</li>
+<li>理科と社会の書く問題は、ひらがなでも正解です。</li>
+</ul>
+
+<h2>みんなの答え</h2>
+<p>テストが終わったら、全員が書いた字を並べて見られます。正しい字のお手本もあって、「▶ 書き順」を押すと、書き順がアニメで出ます。</p>
+
+<h2>公式戦</h2>
+<p>3回戦・5回戦・7回戦から選んで、合計ポイントで優勝を決めます。学年と教科は、1回ごとに選び直せます。1位は10ポイント、最下位は1ポイント(0点の人は0ポイント)です。</p>
+
+<h2>ダブルス</h2>
+<ul>
+<li>2人1組で、答えの<b>2文字を1人1文字ずつ</b>書きます。相方が何を書いたかは、発表まで見えません。</li>
+<li>1問30秒で10問。2文字そろって正解なら10点です。</li>
+<li>2人そろったペアが1組あれば始められます。4組まで出られて、席に座っていない人は観戦です。</li>
+<li>2位のペアが追いつけなくなったら、とちゅうでも<b>コールド勝ち</b>になります。</li>
+</ul>
+
+<h2>4人でチャレンジ</h2>
+<ul>
+<li>ヒントを読んで、四字熟語などの<b>4文字の言葉を、1人1文字ずつ</b>書きます。1問1分で10問です。</li>
+<li>点数は1人ずつ。正解で10点、合っていたのが自分だけなら、さらに10点もらえます。</li>
+</ul>
+<div class="tip">ダブルスと4人でチャレンジは、「子供(小6まで)」と「大人(中3まで)」から選べます。漢字は形だけを見るので、書き順は点数に入りません。</div>
+
+<h2>勝つためのコツ</h2>
+<div class="tip">💡 わからない問題は飛ばして、わかる問題から解きましょう。番号のマスを押すと、あとからもどれます。</div>
+<div class="tip">💡 漢字は、急いでいても書き順をていねいに。2点の差が、順位を分けることがあります。</div>
+<div class="tip">💡 字は1画ずつ、大きめに書くと、正しく読み取られやすくなります。</div>
+
+<!-- FAQ -->
+<h2 id="faq">よくある質問</h2>
+<h3>Q. お金はかかりますか？</h3>
+<p>無料です。アプリのインストールも会員登録もいりません。</p>
+<h3>Q. iPhone でも Android でも遊べますか？</h3>
+<p>遊べます。スマホのブラウザ(iPhone は Safari、Android は Chrome など)で開くだけです。</p>
+<h3>Q. 離れた場所にいる友だちとも遊べますか？</h3>
+<p>遊べます。ルームの4けたの番号を、LINE などで伝えてください。</p>
+<h3>Q. ひとりでも遊べますか？</h3>
+<p>遊べます。最初の画面の「ひとりで練習」で、学年と教科を選んでください。ダブルスは2人、4人でチャレンジは4人から遊べます。</p>
+<h3>Q. 書いた字が、ちがう字に読まれます。</h3>
+<p>答えのらんの字を押すと、その字だけ書き直せます。右上の「1字ずつ」に切りかえて、1字ずつ書く方法もあります。「っ」「ゃ」などの小さい字は、書いたあとに「小」を押してください。</p>
+<h3>Q. 漢字の答えがわからないとき、ひらがなで書いてもいいですか？</h3>
+<p>理科と社会の書く問題は、ひらがなでも正解です。国語の漢字の書き取りは、漢字で書いてください。</p>
+<h3>Q. テストの途中でページを読み直したら、どうなりますか？</h3>
+<p>同じテストにもどって、続きから解けます。残り時間は進んだままです。</p>
+<h3>Q. 書いた字は、どこかに送られますか？</h3>
+<p>ルームで遊ぶと、書いた字は「みんなの答え」で見せるために、同じルームの人に送られます。それとは別に、結果の画面で「手書きを送って協力する」を押したときだけ、読み取りをよくするために、名前なしで送られます。</p>
+<h3>Q. つながらない・動かないときは？</h3>
+<p>いったんタブを閉じて、開き直してください。電波の弱い所では、つながりにくいことがあります。</p>
+
+<p style="font-size:13px;color:#666">書き順データ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>(<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>)をもとに作りました。</p>
+</div>
+<a class="play" href="/study-arena/?lang=ja">Study Arena で遊ぶ</a>
+<footer>
+<a href="/about.html">運営者情報</a><a href="/contact.html">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a>
+<p>© 2026 muddys-games運営</p>
+</footer>
+</body></html>
